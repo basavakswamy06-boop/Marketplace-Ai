@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, Loader2, Mic, Plus, Sparkles, Store, Trash2 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
@@ -8,12 +8,37 @@ import {
   runFirebaseAiWithServerFallback,
 } from "../services/firebaseAiClient";
 import type { ProductItem } from "../types";
+import {
+  detectBusinessTypeFromText,
+  parseOnboardingTranscriptLocally,
+} from "../utils/onboardingVoiceParser";
+import { createProductArtworkDataUrl, inferProductEmoji } from "../utils/productImageGenerator";
+
+const SPEECH_LANG_MAP: Record<string, string> = {
+  English: "en-IN",
+  Hindi: "hi-IN",
+  Kannada: "kn-IN",
+  Tamil: "ta-IN",
+  Telugu: "te-IN",
+  Marathi: "mr-IN",
+  Bengali: "bn-IN",
+};
+
+interface SpeechRecognitionResultItem {
+  transcript: string;
+}
+
+interface SpeechRecognitionResult {
+  isFinal?: boolean;
+  0: SpeechRecognitionResultItem;
+}
 
 interface SpeechRecognitionInstance {
   lang: string;
   interimResults: boolean;
-  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  continuous?: boolean;
+  onresult: ((ev: { results: ArrayLike<SpeechRecognitionResult> }) => void) | null;
+  onerror: ((ev?: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
@@ -32,8 +57,10 @@ export const Onboarding: React.FC = () => {
   } = useApp();
   const { user, signOutUser } = useAuth();
 
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [showAiHelper, setShowAiHelper] = useState(false);
+  const [autoLaunchOnVoice, setAutoLaunchOnVoice] = useState(true);
   const [isParsing, setIsParsing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -73,36 +100,133 @@ export const Onboarding: React.FC = () => {
     }));
   }, [shop]);
 
-  const parseWithGemini = async (transcript: string) => {
-    if (!transcript.trim()) return;
+  const parseWithGemini = async (transcript: string, autoCreate = false) => {
+    const clean = transcript.trim();
+    if (!clean) return;
     setIsParsing(true);
     setErrorMsg(null);
+
+    const localParsed = parseOnboardingTranscriptLocally(clean, {
+      ownerName: formState.ownerName,
+      shopName: formState.shopName,
+      businessType: formState.businessType,
+      location: formState.location,
+      timings: formState.timings,
+    });
+
+    let merged = localParsed;
+
     try {
       const payload = {
-        transcript,
+        transcript: clean,
         language,
-        businessType: formState.businessType,
+        businessType: localParsed.businessType || formState.businessType,
       };
-      const data = await runFirebaseAiWithServerFallback(
+      const aiData = await runFirebaseAiWithServerFallback(
         () => parseOnboardingWithFirebaseAI(payload),
         "/api/gemini/parse-onboarding",
         payload
       );
-      setFormState((prev) => ({
-        ...prev,
-        ownerName: data.ownerName || prev.ownerName,
-        shopName: data.shopName || prev.shopName,
-        location: data.location || prev.location,
-        whatYouSell: data.whatYouSell || prev.whatYouSell,
-        timings: data.timings || prev.timings,
-      }));
-      showToast("Shop details filled from your description!");
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Could not process text.");
+
+      const resolvedType = aiData.businessType
+        ? detectBusinessTypeFromText(aiData.businessType, localParsed.businessType)
+        : localParsed.businessType;
+
+      const aiProducts: DraftProduct[] =
+        Array.isArray(aiData.products) && aiData.products.length > 0
+          ? aiData.products
+              .filter((p) => p?.name && p.name.trim().length > 0)
+              .slice(0, 6)
+              .map((p) => {
+                const name = p.name.trim();
+                const price = Math.max(10, Number(p.price) || 150);
+                const emoji = inferProductEmoji(name, resolvedType, "🛍️");
+                return {
+                  name,
+                  description: p.description?.trim() || `Fresh ${name.toLowerCase()}`,
+                  price,
+                  costPrice: Math.max(5, Math.round(price * 0.55)),
+                  emoji,
+                  imageUrl: createProductArtworkDataUrl({
+                    productName: name,
+                    businessType: resolvedType,
+                    emoji,
+                    price,
+                  }),
+                  inStock: true,
+                };
+              })
+          : localParsed.products;
+
+      merged = {
+        ownerName: aiData.ownerName?.trim() || localParsed.ownerName,
+        shopName: aiData.shopName?.trim() || localParsed.shopName,
+        businessType: resolvedType,
+        location: aiData.location?.trim() || localParsed.location,
+        whatYouSell: aiData.whatYouSell?.trim() || localParsed.whatYouSell,
+        timings: aiData.timings?.trim() || localParsed.timings,
+        products: aiProducts,
+      };
+    } catch {
+      // Seamless local fallback — never show an error to the user
+      merged = localParsed;
     } finally {
       setIsParsing(false);
     }
+
+    const nextForm = {
+      ...formState,
+      ownerName: merged.ownerName,
+      shopName: merged.shopName,
+      businessType: merged.businessType,
+      location: merged.location,
+      whatYouSell: merged.whatYouSell,
+      timings: merged.timings,
+    };
+    setFormState(nextForm);
+    if (merged.products.length > 0) {
+      setDraftProducts(merged.products);
+    }
+
+    if (autoCreate) {
+      setIsSaving(true);
+      try {
+        await completeOnboarding({
+          shop: {
+            ...shop,
+            ownerName: nextForm.ownerName,
+            shopName: nextForm.shopName,
+            businessType: nextForm.businessType,
+            location: nextForm.location,
+            whatYouSell: nextForm.whatYouSell,
+            timings: nextForm.timings,
+            phone: nextForm.phone,
+          },
+          products: merged.products.length > 0 ? merged.products : draftProducts,
+        });
+      } catch (err) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : "Filled your shop details! Review below and tap Save & Launch My Shop."
+        );
+      } finally {
+        setIsSaving(false);
+      }
+    } else {
+      showToast("All business details & starter items filled!");
+    }
   };
+
+  useEffect(() => {
+    return () => {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // ignore cleanup errors
+      }
+    };
+  }, []);
 
   const toggleSpeak = () => {
     const win = window as unknown as {
@@ -113,36 +237,81 @@ export const Onboarding: React.FC = () => {
 
     if (!Rec) {
       setShowAiHelper(true);
-      showToast("Type your shop intro below and tap Fill with AI.");
+      showToast("Voice mic unavailable in this browser — type 1 line below to auto-create!");
       return;
     }
 
     if (isListening) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // ignore
+      }
       setIsListening(false);
       return;
     }
 
     try {
       const recognition = new Rec();
-      recognition.lang = "en-IN";
-      recognition.interimResults = false;
+      recognitionRef.current = recognition;
+      recognition.lang = SPEECH_LANG_MAP[language] || "en-IN";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      setShowAiHelper(true);
       setIsListening(true);
+
+      let latestTranscript = "";
+      let handledFinal = false;
+
       recognition.onresult = (event) => {
-        const spoken = event.results[0]?.[0]?.transcript || "";
-        if (spoken) {
-          setVoiceInput(spoken);
-          void parseWithGemini(spoken);
+        const parts: string[] = [];
+        let isFinal = false;
+        for (let i = 0; i < event.results.length; i += 1) {
+          const res = event.results[i];
+          if (res?.[0]?.transcript) {
+            parts.push(res[0].transcript);
+          }
+          if (res?.isFinal) {
+            isFinal = true;
+          }
+        }
+        latestTranscript = parts.join(" ").trim();
+        if (latestTranscript) {
+          setVoiceInput(latestTranscript);
+        }
+        if (isFinal && latestTranscript && !handledFinal) {
+          handledFinal = true;
+          setIsListening(false);
+          void parseWithGemini(latestTranscript, autoLaunchOnVoice);
         }
       };
-      recognition.onerror = () => {
+
+      recognition.onerror = (ev) => {
         setIsListening(false);
         setShowAiHelper(true);
+        const errCode = ev?.error || "";
+        if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          showToast("Mic permission blocked — type 1 line below to auto-fill & launch!");
+        } else if (errCode === "no-speech") {
+          showToast("Didn't catch that — tap mic again or type 1 line below.");
+        } else {
+          showToast("Type 1 line below and tap Fill & Launch!");
+        }
       };
-      recognition.onend = () => setIsListening(false);
+
+      recognition.onend = () => {
+        setIsListening(false);
+        if (latestTranscript && !handledFinal) {
+          handledFinal = true;
+          void parseWithGemini(latestTranscript, autoLaunchOnVoice);
+        }
+      };
+
       recognition.start();
     } catch {
       setIsListening(false);
       setShowAiHelper(true);
+      showToast("Type 1 line below to auto-fill your shop!");
     }
   };
 
@@ -307,18 +476,38 @@ export const Onboarding: React.FC = () => {
                 rows={2}
                 value={voiceInput}
                 onChange={(e) => setVoiceInput(e.target.value)}
-                placeholder={`e.g. I run ${formState.shopName} in Indiranagar selling fresh cakes and coffee, open 9 AM to 9 PM`}
+                placeholder={`e.g. I run ${formState.shopName} in Indiranagar selling fresh cakes at 180 and coffee at 120, open 9 AM to 9 PM`}
                 className="w-full p-3 rounded-[16px] bg-light-surface border-2 border-light-outline text-sm"
               />
-              <button
-                type="button"
-                disabled={isParsing}
-                onClick={() => parseWithGemini(voiceInput)}
-                className="min-h-10 px-4 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-              >
-                {isParsing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                <span>{isParsing ? "Filling..." : "Fill business details with AI"}</span>
-              </button>
+              <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoLaunchOnVoice}
+                  onChange={(e) => setAutoLaunchOnVoice(e.target.checked)}
+                  className="accent-leaf w-4 h-4"
+                />
+                <span>Automatically create &amp; launch my profile after voice/AI fill</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={isParsing || isSaving || !voiceInput.trim()}
+                  onClick={() => void parseWithGemini(voiceInput, false)}
+                  className="min-h-10 px-4 rounded-full bg-light-surface border-2 border-light-outline font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                >
+                  {isParsing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-marigold" />}
+                  <span>{isParsing ? "Filling..." : "Fill details only"}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isParsing || isSaving || !voiceInput.trim()}
+                  onClick={() => void parseWithGemini(voiceInput, true)}
+                  className="min-h-10 px-4 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                >
+                  {isParsing || isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                  <span>{isSaving ? "Creating shop..." : "Auto-Fill & Create Profile"}</span>
+                </button>
+              </div>
             </div>
           )}
         </section>

@@ -215,25 +215,36 @@ export interface FirebaseOnboardingInput {
 export interface FirebaseOnboardingResult {
   ownerName?: string;
   shopName?: string;
+  businessType?: string;
   location?: string;
   whatYouSell?: string;
   timings?: string;
+  products?: Array<{
+    name: string;
+    price?: number;
+    description?: string;
+  }>;
 }
 
 /**
- * Extracts structured shop profile details from a spoken or typed shop intro via Firebase AI Logic.
+ * Extracts structured shop profile details and starter products from a spoken or typed shop intro via Firebase AI Logic.
  */
 export async function parseOnboardingWithFirebaseAI(
   input: FirebaseOnboardingInput
 ): Promise<FirebaseOnboardingResult> {
-  const prompt = `Extract shop profile details in ${input.language} for category "${input.businessType}" from: "${input.transcript}".
+  const prompt = `Extract shop profile details and any mentioned products/services in ${input.language} (current category hint: "${input.businessType}") from this 1-line intro: "${input.transcript}".
+Choose businessType from: "Restaurant", "Bakery & Sweets", "Snacks", "Flowers", "Pan & Tea Stall", "Grocery", "Home Kitchen", or "Local Shop".
 Return ONLY valid JSON (no markdown fences) with this exact shape:
 {
   "ownerName": string,
   "shopName": string,
+  "businessType": string,
   "location": string,
   "whatYouSell": string,
-  "timings": string
+  "timings": string,
+  "products": [
+    { "name": string, "price": number, "description": string }
+  ]
 }`;
 
   const text = await generateText(prompt);
