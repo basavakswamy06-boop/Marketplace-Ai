@@ -245,7 +245,7 @@ export const Onboarding: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pb-12">
+    <div className="min-h-screen pb-28">
       <main className="max-w-md md:max-w-2xl mx-auto px-5 pt-6 space-y-6">
         <header className="flex items-center justify-between gap-2">
           <button
@@ -496,18 +496,18 @@ export const Onboarding: React.FC = () => {
                   className="min-h-10 px-3 rounded-[10px] bg-light-surface border border-light-outline text-sm"
                 />
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={newProdDesc}
                   onChange={(e) => setNewProdDesc(e.target.value)}
                   placeholder="Short description (optional)"
-                  className="flex-1 min-h-10 px-3 rounded-[10px] bg-light-surface border border-light-outline text-sm"
+                  className="flex-1 min-w-0 min-h-10 px-3 rounded-[10px] bg-light-surface border border-light-outline text-sm"
                 />
                 <button
                   type="button"
                   onClick={handleAddDraftProduct}
-                  className="min-h-10 px-4 rounded-full bg-marigold text-on-marigold border-2 border-light-outline font-semibold text-xs inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                  className="min-h-10 px-4 rounded-full bg-marigold text-on-marigold border-2 border-light-outline font-semibold text-xs inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add item</span>

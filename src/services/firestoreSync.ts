@@ -184,24 +184,20 @@ export async function saveFirestoreBusinessDoc(
   const payload = {
     ownerId: uid,
     packId: resolvePackIdFromLabel(shop.businessType),
-    name: shop.shopName.trim() || "My Local Shop",
-    ownerName: shop.ownerName.trim() || "Shop Owner",
-    type: shop.businessType.trim() || "Local Shop",
-    area: shop.location.trim(),
-    description: shop.whatYouSell.trim(),
-    timings: shop.timings.trim(),
+    name: (shop.shopName.trim() || "My Local Shop").slice(0, 120),
+    ownerName: (shop.ownerName.trim() || "Shop Owner").slice(0, 100),
+    type: (shop.businessType.trim() || "Local Shop").slice(0, 60),
+    area: shop.location.trim().slice(0, 120),
+    description: shop.whatYouSell.trim().slice(0, 500),
+    timings: shop.timings.trim().slice(0, 120),
     language,
     isOpen: quickStatus !== "sold-out",
     quickStatus,
-    specialToday: shop.specialText.trim(),
-    loyaltyRule: shop.loyaltyRule.trim(),
+    specialToday: shop.specialText.trim().slice(0, 200),
+    loyaltyRule: shop.loyaltyRule.trim().slice(0, 200),
     slug: shop.slug?.trim().length >= 3 ? shop.slug : makeShopSlug(shop.shopName, uid),
-    whatsappNumber: shop.phone.trim(),
-    upiId: shop.upiId?.trim() || "",
-    customUpiQrUrl:
-      shop.customUpiQrUrl && isSafeCustomQrDataUrl(shop.customUpiQrUrl)
-        ? shop.customUpiQrUrl.trim()
-        : "",
+    whatsappNumber: shop.phone.trim().slice(0, 24),
+    upiId: (shop.upiId?.trim() || "").slice(0, 120),
     avatarUrl: shop.avatarUrl && shop.avatarUrl.length <= 500 ? shop.avatarUrl : "",
     updatedAt: serverTimestamp(),
   };
@@ -389,8 +385,9 @@ export async function syncPublicShopStorefront(input: {
     }
   }
 
+  const { customUpiQrUrl: _omitQr, ...firestorePublicSnapshot } = snapshot;
   await setDoc(doc(firebaseDb, "publicShops", snapshot.slug), {
-    ...snapshot,
+    ...firestorePublicSnapshot,
     updatedAt: serverTimestamp(),
   });
 
