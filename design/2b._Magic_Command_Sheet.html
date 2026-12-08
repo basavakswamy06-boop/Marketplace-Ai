@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Magic Command (Bazaar Bright)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    @keyframes orbBreathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 0 #1B1F4B, 0 12px 28px rgba(255,159,28,0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 8px 0 #1B1F4B, 0 18px 40px rgba(255,159,28,0.65); }
+    }
+    .orb-breathing { animation: orbBreathe 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+  <main class="flex-1 max-w-md mx-auto w-full px-5 py-6 flex flex-col justify-between gap-6">
+    <!-- Top Close -->
+    <header class="flex items-center justify-between">
+      <span class="px-3 py-1 rounded-full bg-peach text-on-peach border border-light-outline font-label text-label-sm">
+        Magic Orb
+      </span>
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Close" class="min-h-12 min-w-12 px-4 rounded-full bg-light-surface border-2 border-light-outline inline-flex items-center justify-center gap-2 font-label text-label-sm">
+        <i data-lucide="x" class="w-5 h-5" stroke-width="2"></i>
+        <span>Close</span>
+      </a>
+    </header>
+
+    <!-- Hero Question + Breathing Orb -->
+    <section class="text-center space-y-6">
+      <h1 class="font-display text-display-lg-mobile sm:text-display-lg">
+        What should we promote today?
+      </h1>
+
+      <div class="flex flex-col items-center gap-3">
+        <button id="micBtn" type="button" onclick="toggleListening()" class="orb-breathing w-28 h-28 rounded-full bg-marigold text-on-marigold border-2 border-light-outline flex items-center justify-center">
+          <i data-lucide="mic" class="w-11 h-11" stroke-width="2"></i>
+        </button>
+        <p id="micLabel" class="font-label text-label-lg">Tap mic to speak</p>
+      </div>
+    </section>
+
+    <!-- Text Field + 3 Example Commands -->
+    <section class="space-y-4">
+      <div class="space-y-2">
+        <label for="commandInput" class="block font-label text-label-sm text-light-on-surface-secondary">Or type your request</label>
+        <input id="commandInput" type="text" placeholder="e.g. Promote my cold coffee this weekend" class="w-full min-h-12 px-4 py-3 rounded-md bg-light-surface border-2 border-light-outline text-body-md placeholder:text-light-on-surface-secondary focus:outline-none focus:ring-4 focus:ring-marigold/40">
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-label text-label-sm text-light-on-surface-secondary">Try one of these:</p>
+        <div class="flex flex-col gap-2.5">
+          <button type="button" onclick="fillCmd(&#39;Promote my cold coffee this weekend&#39;)" class="w-full min-h-12 px-4 py-2.5 rounded-full bg-light-surface border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.1)] text-left font-label text-label-lg flex items-center justify-between">
+            <span>&#34;Promote my cold coffee this weekend&#34;</span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 shrink-0" stroke-width="2"></i>
+          </button>
+          <button type="button" onclick="fillCmd(&#39;Plan my week&#39;)" class="w-full min-h-12 px-4 py-2.5 rounded-full bg-sky text-on-sky border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.1)] text-left font-label text-label-lg flex items-center justify-between">
+            <span>&#34;Plan my week&#34;</span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 shrink-0" stroke-width="2"></i>
+          </button>
+          <button type="button" onclick="fillCmd(&#39;Make a Diwali offer&#39;)" class="w-full min-h-12 px-4 py-2.5 rounded-full bg-peach text-on-peach border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.1)] text-left font-label text-label-lg flex items-center justify-between">
+            <span>&#34;Make a Diwali offer&#34;</span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 shrink-0" stroke-width="2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Actions -->
+    <footer class="flex gap-3 pt-2">
+      <a href="../snap-camera/SnapCamera.html" class="min-h-12 px-4 py-3 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-lg inline-flex items-center justify-center gap-2">
+        <i data-lucide="camera" class="w-5 h-5" stroke-width="2"></i>
+        <span>Photo</span>
+      </a>
+      <a href="../ai-processing/AiProcessing.html" class="flex-1 min-h-12 py-3 px-6 rounded-full bg-leaf text-on-leaf border-2 border-light-outline shadow-[0_5px_0_#1B1F4B] font-label text-label-lg inline-flex items-center justify-center gap-2">
+        <i data-lucide="sparkles" class="w-5 h-5" stroke-width="2"></i>
+        <span>Make my post</span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    function fillCmd(text) {
+      document.getElementById('commandInput').value = text;
+    }
+    function toggleListening() {
+      const lbl = document.getElementById('micLabel');
+      lbl.textContent = lbl.textContent.includes('Listening') ? 'Tap mic to speak' : 'Listening... speak now';
+    }
+  </script>
+
+
+</body></html>

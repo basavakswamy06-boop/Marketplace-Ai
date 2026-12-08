@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Language (Bazaar Bright)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { background-image: radial-gradient(rgba(27,31,75,0.04) 1px, transparent 0); background-size: 20px 20px; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+  <main class="flex-1 max-w-md mx-auto w-full px-5 py-8 flex flex-col justify-between gap-6">
+    <header class="space-y-2 text-center">
+      <div class="w-16 h-16 mx-auto rounded-full bg-marigold border-2 border-light-outline shadow-[0_4px_0_#1B1F4B] flex items-center justify-center">
+        <i data-lucide="languages" class="w-8 h-8 text-on-marigold" stroke-width="2"></i>
+      </div>
+      <h1 class="font-display text-display-lg-mobile">Choose your language</h1>
+      <p class="text-body-md text-light-on-surface-secondary">Tap the speaker to hear it aloud.</p>
+    </header>
+
+    <section class="grid grid-cols-1 gap-4">
+      <!-- English -->
+      <div class="bg-peach rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-4 flex items-center justify-between gap-3">
+        <a href="../business-type/BusinessType.html" class="flex-1 min-h-12 flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center font-display text-title-sm">A</span>
+          <div>
+            <span class="font-display text-headline-md block">English</span>
+            <span class="text-label-sm text-light-on-surface-secondary">Selected</span>
+          </div>
+        </a>
+        <button type="button" onclick="speak(&#39;English&#39;)" aria-label="Listen to English" class="min-h-12 min-w-12 px-4 rounded-full bg-light-surface border-2 border-light-outline flex items-center gap-1.5 font-label text-label-sm">
+          <i data-lucide="volume-2" class="w-7 h-7" stroke-width="2"></i>
+          <span>Hear</span>
+        </button>
+      </div>
+
+      <!-- Hindi -->
+      <div class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-4 flex items-center justify-between gap-3">
+        <a href="../business-type/BusinessType.html" class="flex-1 min-h-12 flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-sky border-2 border-light-outline flex items-center justify-center font-display text-title-sm">अ</span>
+          <div>
+            <span class="font-display text-headline-md block">हिंदी</span>
+            <span class="text-label-sm text-light-on-surface-secondary">Hindi</span>
+          </div>
+        </a>
+        <button type="button" onclick="speak(&#39;Hindi&#39;)" aria-label="Listen to Hindi" class="min-h-12 min-w-12 px-4 rounded-full bg-light-background border-2 border-light-outline flex items-center gap-1.5 font-label text-label-sm">
+          <i data-lucide="volume-2" class="w-7 h-7" stroke-width="2"></i>
+          <span>सुनें</span>
+        </button>
+      </div>
+
+      <!-- Kannada -->
+      <div class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-4 flex items-center justify-between gap-3">
+        <a href="../business-type/BusinessType.html" class="flex-1 min-h-12 flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-leaf-soft text-on-leaf-soft border-2 border-light-outline flex items-center justify-center font-display text-title-sm">ಕ</span>
+          <div>
+            <span class="font-display text-headline-md block">ಕನ್ನಡ</span>
+            <span class="text-label-sm text-light-on-surface-secondary">Kannada</span>
+          </div>
+        </a>
+        <button type="button" onclick="speak(&#39;Kannada&#39;)" aria-label="Listen to Kannada" class="min-h-12 min-w-12 px-4 rounded-full bg-light-background border-2 border-light-outline flex items-center gap-1.5 font-label text-label-sm">
+          <i data-lucide="volume-2" class="w-7 h-7" stroke-width="2"></i>
+          <span>ಕೇಳಿ</span>
+        </button>
+      </div>
+
+      <!-- More Languages -->
+      <a href="../business-type/BusinessType.html" class="bg-sky rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-4 min-h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center">
+            <i data-lucide="plus" class="w-7 h-7" stroke-width="2"></i>
+          </span>
+          <div>
+            <span class="font-display text-headline-md block">More languages</span>
+            <span class="text-label-sm text-light-on-surface-secondary">தமிழ், తెలుగు, मराठी, বাংলা</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-7 h-7" stroke-width="2"></i>
+      </a>
+    </section>
+
+    <a href="../business-type/BusinessType.html" class="w-full min-h-14 py-3.5 px-6 rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_5px_0_#1B1F4B] font-label text-label-lg flex items-center justify-center gap-2">
+      <span>Continue</span>
+      <i data-lucide="arrow-right" class="w-6 h-6" stroke-width="2"></i>
+    </a>
+  </main>
+  <script>
+    lucide.createIcons();
+    function speak(lang) { alert('Playing voice greeting in ' + lang); }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marigold: #FF9F1C;
+  --color-on-marigold: #1B1F4B;
+  --color-chilli: #E63946;
+  --color-on-chilli: #111111;
+  --color-chilli-soft: #FFE3E6;
+  --color-on-chilli-soft: #9B1C26;
+  --color-leaf: #1F7A46;
+  --color-on-leaf: #FFFFFF;
+  --color-leaf-soft: #D8F5E5;
+  --color-on-leaf-soft: #124E2B;
+  --color-peach: #FFE3C2;
+  --color-on-peach: #1B1F4B;
+  --color-sky: #DDEBFF;
+  --color-on-sky: #1B1F4B;
+
+  --color-light-primary: #1B1F4B;
+  --color-light-on-primary: #FFF8EC;
+  --color-light-primary-soft: #FFE3C2;
+  --color-light-on-primary-soft: #1B1F4B;
+  --color-light-background: #FFF8EC;
+  --color-light-on-background: #1B1F4B;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #1B1F4B;
+  --color-light-surface-subtle: #FFF1D6;
+  --color-light-on-surface-subtle: #1B1F4B;
+  --color-light-on-surface-secondary: #5B5F85;
+  --color-light-outline: #1B1F4B;
+  --color-light-outline-soft: #E6D9C3;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-headline: "Bricolage Grotesque", sans-serif;
+  --font-title: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-caption: "DM Sans", sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
+}
+
+@layer base {
+  body {
+    background-color: #FFF8EC;
+    color: #1B1F4B;
+    font-family: "DM Sans", sans-serif;
+    background-image: radial-gradient(rgba(27, 31, 75, 0.04) 1px, transparent 0);
+    background-size: 20px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 0 #1B1F4B, 0 12px 28px rgba(255, 159, 28, 0.45);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 8px 0 #1B1F4B, 0 18px 40px rgba(255, 159, 28, 0.65);
+  }
+}
+
+.orb-breathing {
+  animation: orbBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.orb-pulse {
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-breathing,
+  .orb-pulse {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

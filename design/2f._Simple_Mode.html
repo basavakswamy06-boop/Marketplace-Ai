@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Simple Mode (Bazaar Bright)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+  <main class="flex-1 max-w-md mx-auto w-full px-5 py-6 flex flex-col justify-between gap-5">
+    <!-- Top Bar: Shop Open/Closed Toggle + Exit Simple Mode -->
+    <header class="flex items-center justify-between gap-3">
+      <button type="button" onclick="toggleOpen(this)" class="min-h-14 px-5 rounded-full bg-leaf text-on-leaf border-2 border-light-outline shadow-[0_4px_0_#1B1F4B] font-display text-xl inline-flex items-center gap-2">
+        <i data-lucide="door-open" class="w-7 h-7" stroke-width="2"></i>
+        <span>Shop Open</span>
+      </button>
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-lg inline-flex items-center">
+        Full view
+      </a>
+    </header>
+
+    <!-- Big Mic Button -->
+    <section class="bg-peach rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-6 text-center space-y-4">
+      <a href="../magic-command/MagicCommand.html" class="w-28 h-28 mx-auto rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_6px_0_#1B1F4B] flex items-center justify-center">
+        <i data-lucide="mic" class="w-12 h-12" stroke-width="2"></i>
+      </a>
+      <h1 class="font-display text-headline-md">Tap &amp; speak</h1>
+    </section>
+
+    <!-- ONLY 3 Huge Buttons (20px+ text + friendly illustration) -->
+    <section class="space-y-4">
+      <a href="../create-hub/CreateHub.html" class="w-full min-h-24 p-5 rounded-lg bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_6px_0_#1B1F4B] flex items-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center text-3xl shrink-0">📣</span>
+        <div>
+          <span class="font-display text-2xl block">Promote</span>
+          <span class="text-xl">Make a post or offer</span>
+        </div>
+      </a>
+
+      <a href="../orders/Orders.html" class="w-full min-h-24 p-5 rounded-lg bg-sky text-on-sky border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] flex items-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center text-3xl shrink-0">🛍️</span>
+        <div>
+          <span class="font-display text-2xl block">Orders</span>
+          <span class="text-xl">See &amp; log orders</span>
+        </div>
+      </a>
+
+      <a href="../customer-segments/CustomerSegments.html" class="w-full min-h-24 p-5 rounded-lg bg-light-surface border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] flex items-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-peach border-2 border-light-outline flex items-center justify-center text-3xl shrink-0">👋</span>
+        <div>
+          <span class="font-display text-2xl block">Customers</span>
+          <span class="text-xl">Message regulars</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    function toggleOpen(btn) {
+      const span = btn.querySelector('span');
+      const isOpen = span.textContent.includes('Open');
+      span.textContent = isOpen ? 'Shop Closed' : 'Shop Open';
+      btn.classList.toggle('bg-leaf', !isOpen);
+      btn.classList.toggle('text-on-leaf', !isOpen);
+      btn.classList.toggle('bg-chilli-soft', isOpen);
+      btn.classList.toggle('text-on-chilli-soft', isOpen);
+    }
+  </script>
+
+
+</body></html>

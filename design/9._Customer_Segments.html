@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Customers (Bazaar Bright)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen pb-32">
+  <main class="max-w-md mx-auto px-5 pt-6 space-y-6">
+    <header class="flex items-center justify-between">
+      <h1 class="font-display text-display-lg-mobile">Customers</h1>
+      <span class="px-3 py-1 rounded-full bg-leaf-soft text-on-leaf-soft border border-light-outline font-label text-label-sm">Consent saved</span>
+    </header>
+
+    <!-- Big Message My Regulars CTA -->
+    <button type="button" onclick="document.getElementById(&#39;composer&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-14 py-3.5 px-6 rounded-full bg-leaf text-on-leaf border-2 border-light-outline shadow-[0_5px_0_#1B1F4B] font-label text-label-lg flex items-center justify-center gap-2">
+      <i data-lucide="message-circle" class="w-6 h-6" stroke-width="2"></i><span>Message my regulars</span>
+    </button>
+
+    <!-- Contact Cards with Consent Tick & Tags -->
+    <section class="space-y-3">
+      <article class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.1)] p-4 flex items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-title-sm">Priya Nair</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-peach text-on-peach border border-light-outline font-label text-label-sm">Regular</span>
+          </div>
+          <label class="inline-flex items-center gap-2 text-label-sm text-light-on-surface-secondary">
+            <input type="checkbox" checked class="w-5 h-5 accent-leaf"><span>WhatsApp OK</span>
+          </label>
+        </div>
+        <a href="https://wa.me/919800000000" class="min-h-12 px-4 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5">
+          <i data-lucide="send" class="w-4 h-4" stroke-width="2"></i><span>Chat</span>
+        </a>
+      </article>
+
+      <article class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.1)] p-4 flex items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-title-sm">Karthik Rao</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky text-on-sky border border-light-outline font-label text-label-sm">Nearby</span>
+          </div>
+          <label class="inline-flex items-center gap-2 text-label-sm text-light-on-surface-secondary">
+            <input type="checkbox" checked class="w-5 h-5 accent-leaf"><span>WhatsApp OK</span>
+          </label>
+        </div>
+        <a href="https://wa.me/919800000000" class="min-h-12 px-4 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5">
+          <i data-lucide="send" class="w-4 h-4" stroke-width="2"></i><span>Chat</span>
+        </a>
+      </article>
+    </section>
+
+    <!-- Visual Stamp Card (Punch-Card Grid) -->
+    <section class="bg-peach rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-3">
+      <h2 class="font-display text-title-sm">Loyalty Stamp Card (Buy 5, Get 1 Free)</h2>
+      <div class="grid grid-cols-6 gap-2">
+        <span class="h-11 rounded-full bg-marigold border-2 border-light-outline flex items-center justify-center font-bold">★</span>
+        <span class="h-11 rounded-full bg-marigold border-2 border-light-outline flex items-center justify-center font-bold">★</span>
+        <span class="h-11 rounded-full bg-marigold border-2 border-light-outline flex items-center justify-center font-bold">★</span>
+        <span class="h-11 rounded-full bg-marigold border-2 border-light-outline flex items-center justify-center font-bold">★</span>
+        <span class="h-11 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center font-bold">5</span>
+        <span class="h-11 rounded-full bg-leaf text-on-leaf border-2 border-light-outline flex items-center justify-center font-bold">🎁</span>
+      </div>
+    </section>
+
+    <!-- Referral Card -->
+    <section class="bg-sky rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-2">
+      <h2 class="font-display text-title-sm">Bring a friend offer</h2>
+      <p class="text-body-md">Share a ₹30 off code with regulars to invite neighbours.</p>
+    </section>
+  </main>
+
+  <!-- AI-Drafted Message Composer Modal -->
+  <div id="composer" class="hidden fixed inset-0 bg-light-outline/40 z-50 flex items-end justify-center p-4">
+    <div class="max-w-md w-full bg-light-surface rounded-xl border-2 border-light-outline shadow-[0_6px_0_#1B1F4B] p-6 space-y-4">
+      <h2 class="font-display text-headline-md">Message to 12 regulars</h2>
+      <textarea rows="3" class="w-full p-3 rounded-md bg-light-background border-2 border-light-outline text-body-md">Hi! Fresh Iced Caramel Latte &amp; warm croissants are ready at Banyan Tree Café today. Reply here to reserve yours!</textarea>
+      <div class="flex gap-3">
+        <button type="button" onclick="document.getElementById(&#39;composer&#39;).classList.add(&#39;hidden&#39;)" class="min-h-12 px-5 rounded-full bg-light-background border-2 border-light-outline font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;composer&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 min-h-12 px-5 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-label text-label-lg">Share to WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="fixed bottom-0 inset-x-0 bg-light-surface border-t-2 border-light-outline px-3 py-2 flex items-center justify-between z-40">
+    <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary"><i data-lucide="home" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Home</span></a>
+    <a href="../create-hub/CreateHub.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary"><i data-lucide="megaphone" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Promote</span></a>
+    <a href="../magic-command/MagicCommand.html" class="-mt-8 flex flex-col items-center gap-1"><span class="w-16 h-16 rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_5px_0_#1B1F4B] flex items-center justify-center"><i data-lucide="sparkles" class="w-7 h-7" stroke-width="2"></i></span><span class="text-label-sm">Ask AI</span></a>
+    <a href="../orders/Orders.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary"><i data-lucide="shopping-bag" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Orders</span></a>
+    <a href="CustomerSegments.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-background"><i data-lucide="users" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Customers</span></a>
+  </nav>
+  <script>lucide.createIcons();</script>
+
+
+</body></html>

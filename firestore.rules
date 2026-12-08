@@ -1,0 +1,494 @@
+rules_version = '2';
+
+// =============================================================================
+// Assumed Data Model
+// =============================================================================
+//
+// Collection: users/{uid}
+// Document ID: Firebase Auth UID (1..128 alphanumeric, '_', '-')
+// Fields:
+//   - displayName: string (required, 1..100 chars)
+//   - email: string (optional, <= 200 chars)
+//   - phone: string (optional, <= 24 chars)
+//   - language: string (required, 2..32 chars)
+//   - onboardingDone: bool (required)
+//   - plan: string (required, 'free' on create; 'free'|'starter'|'growth'; immutable)
+//   - simpleMode: bool (required)
+//   - textScale: number (required, 0.8..2.0)
+//   - activeBusinessId: string (optional, valid document ID)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//   - updatedAt: timestamp (required, == request.time on create & update)
+//
+// Collection: publicShops/{slug}
+// Document ID: shop slug (3..80 lowercase alphanumeric + '-')
+// Access: public get by exact slug only; list & delete denied; owner create/update
+//   when businesses/{request.auth.uid}.slug == slug with strict sanitized schema.
+// Fields:
+//   - slug: string (required, == slug, valid slug)
+//   - name: string (required, 1..120 chars)
+//   - type: string (optional, 1..60 chars)
+//   - area: string (optional, <= 120 chars)
+//   - description: string (optional, <= 500 chars)
+//   - timings: string (optional, <= 120 chars)
+//   - isOpen: bool (required)
+//   - quickStatus: string (optional, 'open' | 'sold-out' | 'special')
+//   - specialToday: string (optional, <= 200 chars)
+//   - loyaltyRule: string (optional, <= 200 chars)
+//   - whatsappNumber: string (optional, <= 24 chars)
+//   - upiId: string (optional, <= 120 chars)
+//   - avatarUrl: string (optional, <= 500 chars)
+//   - products: list (required, <= 100 items, sanitized product maps)
+//   - updatedAt: timestamp (required, == request.time on create & update)
+//
+// Subcollection: publicShops/{slug}/orders/{orderId}
+// Document ID: valid ID
+// Access: unauthenticated/public create with strict schema & status == 'New';
+//   get, list, update, delete restricted to shop owner (businesses/{uid}.slug == slug).
+// Fields:
+//   - id: string (required, == orderId, immutable)
+//   - customerName: string (required, 1..100 chars, immutable)
+//   - customerPhone: string (optional, <= 24 chars, immutable)
+//   - summary: string (required, 1..400 chars, immutable)
+//   - totalInr: number (required, > 0 && <= 500000, immutable)
+//   - status: string (required, 'New' on create; 'New' | 'Confirmed' | 'Done' on update)
+//   - paymentMethod: string (required, 'UPI' | 'Pay at Shop' | 'WhatsApp', immutable)
+//   - source: string (required, 'qr_storefront', immutable)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//   - updatedAt: timestamp (required, == request.time on create & update)
+//
+// Collection: usage/{usageId}
+// Document ID: valid ID
+// Access: owner read-only (existing().ownerId == request.auth.uid); client writes denied.
+//
+// Collection: businesses/{businessId}
+// Document ID: valid ID (typically owner UID)
+// Fields:
+//   - ownerId: string (required, == request.auth.uid on create, immutable)
+//   - packId: string (required, enum of supported business packs)
+//   - name: string (required, 1..120 chars)
+//   - ownerName: string (optional, <= 100 chars)
+//   - type: string (required, 1..60 chars)
+//   - city: string (optional, <= 80 chars)
+//   - area: string (optional, <= 120 chars)
+//   - description: string (optional, <= 500 chars)
+//   - timings: string (optional, <= 120 chars)
+//   - tone: string (optional, <= 60 chars)
+//   - language: string (required, 2..32 chars)
+//   - channels: list (optional, <= 10 items, string elements)
+//   - goal: string (optional, <= 120 chars)
+//   - monthlyBudget: number (optional, 0..10000000)
+//   - minMarginPercent: number (optional, 0..100)
+//   - hours: map (optional, <= 14 keys)
+//   - isOpen: bool (required)
+//   - quickStatus: string (optional, 'open' | 'sold-out' | 'special')
+//   - specialToday: string (optional, <= 200 chars)
+//   - loyaltyRule: string (optional, <= 200 chars)
+//   - slug: string (required, valid slug)
+//   - brand: map (optional, <= 20 keys)
+//   - whatsappNumber: string (optional, <= 24 chars)
+//   - upiId: string (optional, <= 120 chars)
+//   - avatarUrl: string (optional, <= 500 chars)
+//   - publicFields: map (optional, <= 25 keys)
+//   - customPack: map (optional, <= 25 keys)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//   - updatedAt: timestamp (required, == request.time on create & update)
+//
+// Subcollections under businesses/{businessId}:
+//   - Client-managed real-time shop subcollections:
+//     products, offers, customers, orders, campaigns, contentItems
+//     Access: owner CRUD when parent business is owned by request.auth.uid,
+//     ownerId matches request.auth.uid (immutable), and keys().size() <= 25.
+//   - Server-managed owner-read-only subcollections:
+//     agentRuns, insights, events, segments, loyalty, subscriptions,
+//     sales, campaignResults, brandMemory, uploads
+//     Access: owner read-only; client create/update/delete denied.
+//
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared Security Primitives
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 3 && slug.size() <= 80 && slug.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBusinessOwner(businessId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/businesses/$(businessId))
+        && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerId == request.auth.uid;
+    }
+
+    function isPublicShopOwner(slug) {
+      return isSignedIn()
+        && isValidSlug(slug)
+        && exists(/databases/$(database)/documents/businesses/$(request.auth.uid))
+        && get(/databases/$(database)/documents/businesses/$(request.auth.uid)).data.slug == slug;
+    }
+
+    function isClientManagedSubcollection(subcollection) {
+      return subcollection in [
+        'products', 'offers', 'customers', 'orders', 'campaigns', 'contentItems'
+      ];
+    }
+
+    function isReadOnlySubcollection(subcollection) {
+      return subcollection in [
+        'segments', 'loyalty', 'subscriptions', 'sales',
+        'campaignResults', 'brandMemory', 'uploads'
+      ];
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Domain Validators)
+    // -------------------------------------------------------------------------
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'displayName', 'language', 'onboardingDone', 'plan', 'simpleMode', 'textScale', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'displayName', 'email', 'phone', 'language', 'onboardingDone', 'plan',
+          'simpleMode', 'textScale', 'activeBusinessId', 'createdAt', 'updatedAt'
+        ])
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 32
+        && data.onboardingDone is bool
+        && data.plan in ['free', 'starter', 'growth']
+        && data.simpleMode is bool
+        && data.textScale is number && data.textScale >= 0.8 && data.textScale <= 2.0
+        && (!('activeBusinessId' in data) || (data.activeBusinessId is string && isValidId(data.activeBusinessId)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBusiness(data) {
+      return data.keys().hasAll([
+          'ownerId', 'packId', 'name', 'type', 'language', 'isOpen', 'slug', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'packId', 'name', 'ownerName', 'type', 'city', 'area', 'description',
+          'timings', 'tone', 'language', 'channels', 'goal', 'monthlyBudget', 'minMarginPercent',
+          'hours', 'isOpen', 'quickStatus', 'specialToday', 'loyaltyRule', 'slug', 'brand',
+          'whatsappNumber', 'upiId', 'avatarUrl', 'publicFields', 'customPack', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.packId in ['restaurant', 'bakery', 'snacks', 'flowers', 'pan_tea', 'grocery', 'home_kitchen', 'other']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && (!('ownerName' in data) || (data.ownerName is string && data.ownerName.size() <= 100))
+        && data.type is string && data.type.size() >= 1 && data.type.size() <= 60
+        && (!('city' in data) || (data.city is string && data.city.size() <= 80))
+        && (!('area' in data) || (data.area is string && data.area.size() <= 120))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && (!('timings' in data) || (data.timings is string && data.timings.size() <= 120))
+        && (!('tone' in data) || (data.tone is string && data.tone.size() <= 60))
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 32
+        && (!('channels' in data) || (data.channels is list && data.channels.size() <= 10 && (data.channels.size() == 0 || data.channels[0] is string)))
+        && (!('goal' in data) || (data.goal is string && data.goal.size() <= 120))
+        && (!('monthlyBudget' in data) || (data.monthlyBudget is number && data.monthlyBudget >= 0 && data.monthlyBudget <= 10000000))
+        && (!('minMarginPercent' in data) || (data.minMarginPercent is number && data.minMarginPercent >= 0 && data.minMarginPercent <= 100))
+        && (!('hours' in data) || (data.hours is map && data.hours.keys().size() <= 14))
+        && data.isOpen is bool
+        && (!('quickStatus' in data) || data.quickStatus in ['open', 'sold-out', 'special'])
+        && (!('specialToday' in data) || (data.specialToday is string && data.specialToday.size() <= 200))
+        && (!('loyaltyRule' in data) || (data.loyaltyRule is string && data.loyaltyRule.size() <= 200))
+        && isValidSlug(data.slug)
+        && (!('brand' in data) || (data.brand is map && data.brand.keys().size() <= 20))
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 24))
+        && (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 120))
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500))
+        && (!('publicFields' in data) || (data.publicFields is map && data.publicFields.keys().size() <= 25))
+        && (!('customPack' in data) || (data.customPack is map && data.customPack.keys().size() <= 25))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShopSubItem(data) {
+      return data.keys().size() <= 25
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && (!('id' in data) || (data.id is string && isValidId(data.id)))
+        && (!('createdAt' in data) || data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 64))
+        && (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidPublicShop(data, slug) {
+      return data.keys().hasAll([
+          'slug', 'name', 'isOpen', 'products', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug', 'name', 'type', 'area', 'description', 'timings',
+          'isOpen', 'quickStatus', 'specialToday', 'loyaltyRule',
+          'whatsappNumber', 'upiId', 'avatarUrl', 'products', 'updatedAt'
+        ])
+        && data.slug is string && isValidSlug(data.slug) && data.slug == slug
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && (!('type' in data) || (data.type is string && data.type.size() >= 1 && data.type.size() <= 60))
+        && (!('area' in data) || (data.area is string && data.area.size() <= 120))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && (!('timings' in data) || (data.timings is string && data.timings.size() <= 120))
+        && data.isOpen is bool
+        && (!('quickStatus' in data) || data.quickStatus in ['open', 'sold-out', 'special'])
+        && (!('specialToday' in data) || (data.specialToday is string && data.specialToday.size() <= 200))
+        && (!('loyaltyRule' in data) || (data.loyaltyRule is string && data.loyaltyRule.size() <= 200))
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 24))
+        && (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 120))
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500))
+        && data.products is list
+        && data.products.size() <= 100
+        && (data.products.size() == 0 || (
+          data.products[0] is map
+          && !('costPrice' in data.products[0])
+          && !('ownerId' in data.products[0])
+          && data.products[0].keys().size() <= 10
+        ))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicOrder(data, orderId) {
+      return data.keys().hasAll([
+          'id', 'customerName', 'summary', 'totalInr', 'status',
+          'paymentMethod', 'source', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'customerName', 'customerPhone', 'summary', 'totalInr',
+          'status', 'paymentMethod', 'source', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id) && data.id == orderId
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100
+        && (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 24))
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400
+        && data.totalInr is number && data.totalInr > 0 && data.totalInr <= 500000
+        && data.status in ['New', 'Confirmed', 'Done']
+        && data.paymentMethod in ['UPI', 'Pay at Shop', 'WhatsApp']
+        && data.source == 'qr_storefront'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Users Collection (strictly owner-only; plan cannot be self-upgraded)
+    // -------------------------------------------------------------------------
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+
+      allow create: if isOwner(uid)
+        && isValidId(uid)
+        && isValidUser(incoming())
+        && incoming().plan == 'free'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(uid)
+        && isValidId(uid)
+        && isValidUser(incoming())
+        && incoming().plan == existing().plan
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'phone', 'language', 'onboardingDone',
+          'simpleMode', 'textScale', 'activeBusinessId', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(uid) && isValidId(uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // Public Shop Snapshots (owner-published sanitized view; read by slug ONLY)
+    // -------------------------------------------------------------------------
+    match /publicShops/{slug} {
+      allow get: if isValidSlug(slug);
+      allow list: if false;
+
+      allow create, update: if isPublicShopOwner(slug)
+        && isValidPublicShop(incoming(), slug)
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+
+      // Walk-in / QR Storefront Orders (unauthenticated create; owner-only read/manage)
+      match /orders/{orderId} {
+        allow get, list: if isPublicShopOwner(slug);
+
+        allow create: if isValidSlug(slug)
+          && isValidId(orderId)
+          && exists(/databases/$(database)/documents/publicShops/$(slug))
+          && isValidPublicOrder(incoming(), orderId)
+          && incoming().status == 'New'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isPublicShopOwner(slug)
+          && isValidId(orderId)
+          && isValidPublicOrder(incoming(), orderId)
+          && incoming().id == existing().id
+          && incoming().source == existing().source
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if isPublicShopOwner(slug) && isValidId(orderId);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Usage & Quota Ledger (server-written ONLY; owner-only read)
+    // -------------------------------------------------------------------------
+    match /usage/{usageId} {
+      allow get: if isSignedIn()
+        && isValidId(usageId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Businesses & Owner-Isolated Subcollections
+    // -------------------------------------------------------------------------
+    match /businesses/{businessId} {
+      allow get: if isSignedIn()
+        && isValidId(businessId)
+        && ((resource == null && businessId == request.auth.uid)
+          || (resource != null && existing().ownerId == request.auth.uid));
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && isValidId(businessId)
+        && isValidBusiness(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(businessId)
+        && isValidBusiness(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'packId', 'name', 'ownerName', 'type', 'city', 'area', 'description',
+          'timings', 'tone', 'language', 'channels', 'goal', 'monthlyBudget',
+          'minMarginPercent', 'hours', 'isOpen', 'quickStatus', 'specialToday',
+          'loyaltyRule', 'slug', 'brand', 'whatsappNumber', 'upiId', 'avatarUrl',
+          'publicFields', 'customPack', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn()
+        && isValidId(businessId)
+        && existing().ownerId == request.auth.uid;
+
+      // Server-written AI Agent Runs: owner read-only, client write forbidden
+      match /agentRuns/{runId} {
+        allow get: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(runId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow list: if isSignedIn()
+          && isValidId(businessId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow create, update, delete: if false;
+      }
+
+      // Server-written Insights & Search-Grounded Events: owner read-only
+      match /insights/{insightId} {
+        allow get: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(insightId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow list: if isSignedIn()
+          && isValidId(businessId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow create, update, delete: if false;
+      }
+
+      match /events/{eventId} {
+        allow get: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(eventId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow list: if isSignedIn()
+          && isValidId(businessId)
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+        allow create, update, delete: if false;
+      }
+
+      // Owner-scoped domain subcollections:
+      // - Client-managed real-time shop subcollections allow owner CRUD.
+      // - Remaining server-managed subcollections remain owner read-only.
+      match /{subcollection}/{docId} {
+        allow get: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(docId)
+          && (isClientManagedSubcollection(subcollection) || isReadOnlySubcollection(subcollection))
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+
+        allow list: if isSignedIn()
+          && isValidId(businessId)
+          && (isClientManagedSubcollection(subcollection) || isReadOnlySubcollection(subcollection))
+          && existing().ownerId == request.auth.uid
+          && isBusinessOwner(businessId);
+
+        allow create: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(docId)
+          && isClientManagedSubcollection(subcollection)
+          && isBusinessOwner(businessId)
+          && isValidShopSubItem(incoming())
+          && incoming().ownerId == request.auth.uid;
+
+        allow update: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(docId)
+          && isClientManagedSubcollection(subcollection)
+          && isBusinessOwner(businessId)
+          && existing().ownerId == request.auth.uid
+          && isValidShopSubItem(incoming())
+          && incoming().ownerId == existing().ownerId
+          && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt);
+
+        allow delete: if isSignedIn()
+          && isValidId(businessId)
+          && isValidId(docId)
+          && isClientManagedSubcollection(subcollection)
+          && isBusinessOwner(businessId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

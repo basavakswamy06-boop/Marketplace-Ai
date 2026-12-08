@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Home (Banyan Tree Café)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { background-image: radial-gradient(rgba(27,31,75,0.04) 1px, transparent 0); background-size: 20px 20px; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen pb-32 lg:pb-0 lg:flex">
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:justify-between bg-light-surface border-r-2 border-light-outline p-6 shrink-0">
+    <div class="space-y-8">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-marigold border-2 border-light-outline flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-6 h-6 text-on-marigold" stroke-width="2"></i>
+        </div>
+        <div>
+          <span class="font-display text-title-sm block">MarketMate</span>
+          <span class="text-label-sm text-light-on-surface-secondary">Banyan Tree Café</span>
+        </div>
+      </div>
+      <nav class="space-y-2">
+        <a href="HomeDashboard.html" class="flex items-center gap-3 min-h-12 px-4 rounded-md bg-peach text-on-peach border-2 border-light-outline font-label text-label-lg">
+          <i data-lucide="home" class="w-6 h-6" stroke-width="2"></i><span>Home</span>
+        </a>
+        <a href="../create-hub/CreateHub.html" class="flex items-center gap-3 min-h-12 px-4 rounded-md hover:bg-light-surface-subtle font-label text-label-lg">
+          <i data-lucide="megaphone" class="w-6 h-6" stroke-width="2"></i><span>Promote</span>
+        </a>
+        <a href="../orders/Orders.html" class="flex items-center gap-3 min-h-12 px-4 rounded-md hover:bg-light-surface-subtle font-label text-label-lg">
+          <i data-lucide="shopping-bag" class="w-6 h-6" stroke-width="2"></i><span>Orders</span>
+        </a>
+        <a href="../customer-segments/CustomerSegments.html" class="flex items-center gap-3 min-h-12 px-4 rounded-md hover:bg-light-surface-subtle font-label text-label-lg">
+          <i data-lucide="users" class="w-6 h-6" stroke-width="2"></i><span>Customers</span>
+        </a>
+        <a href="../my-shop/MyShop.html" class="flex items-center gap-3 min-h-12 px-4 rounded-md hover:bg-light-surface-subtle font-label text-label-lg">
+          <i data-lucide="store" class="w-6 h-6" stroke-width="2"></i><span>My Shop</span>
+        </a>
+      </nav>
+    </div>
+    <a href="../magic-command/MagicCommand.html" class="w-full min-h-12 px-4 py-3 rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_4px_0_#1B1F4B] font-label text-label-lg flex items-center justify-center gap-2">
+      <i data-lucide="mic" class="w-6 h-6" stroke-width="2"></i><span>Ask MarketMate</span>
+    </a>
+  </aside>
+
+  <div class="flex-1">
+    <main class="max-w-md lg:max-w-2xl mx-auto px-5 pt-6 space-y-6">
+      <!-- Header with Simple Mode Switch & Settings -->
+      <header class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGPfMmckQC0sjBR6Ke10tf6y8OPLJ5XZ-C6qAVcSBRBvigsXIXugjsb6AoWFpPdCB-GZL3SeESmGgBaBZkZCN2plMxbtuobkwSog72WLpExTjFuns-HIpAg-VZWKDlanW4ES5vrmGEF71y_dUhsCAm6oHURr0if9FwLxjeJnnFhLHe2KEgBzUNNsmPQdUMNrnYwv7baT07kfUXFK6ejsd6HxreXS0JPozLawaJC4qRW7V4ZFni" alt="Anita" class="w-11 h-11 rounded-full object-cover border-2 border-light-outline" data-stitch-original-src="2f6621e3bec085ea===../../images/owner_avatar.jpg">
+          <span class="font-label text-label-lg">Banyan Tree Café</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="../simple-mode/SimpleMode.html" class="min-h-12 px-3.5 rounded-full bg-light-surface border-2 border-light-outline inline-flex items-center gap-1.5 font-label text-label-sm">
+            <i data-lucide="sparkles" class="w-5 h-5" stroke-width="2"></i>
+            <span>Simple mode</span>
+          </a>
+          <a href="../settings/Settings.html" aria-label="Settings" class="min-h-12 min-w-12 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center">
+            <i data-lucide="settings" class="w-6 h-6" stroke-width="2"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Giant Greeting + 3-Way Quick Toggle Row + Magic Orb Mic -->
+      <section class="bg-peach rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-4">
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg">Good morning, Anita</h1>
+
+        <!-- 3-Way Quick Toggle Row -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="min-h-12 px-3.5 rounded-full bg-leaf text-on-leaf border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5">
+            <i data-lucide="door-open" class="w-5 h-5" stroke-width="2"></i>
+            <span>Open</span>
+          </button>
+          <button type="button" class="min-h-12 px-3.5 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm">
+            Sold out today
+          </button>
+          <button type="button" class="min-h-12 px-3.5 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm">
+            Today&#39;s special
+          </button>
+        </div>
+
+        <!-- Magic Orb Voice Command -->
+        <div class="flex items-center gap-4 pt-1">
+          <a href="../magic-command/MagicCommand.html" aria-label="Speak command" class="w-20 h-20 rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_5px_0_#1B1F4B] flex items-center justify-center shrink-0">
+            <i data-lucide="mic" class="w-9 h-9" stroke-width="2"></i>
+          </a>
+          <div>
+            <p class="font-display text-title-sm">What should we promote today?</p>
+            <p class="text-label-sm text-light-on-surface-secondary">Tap mic or snap a photo</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONE Hero Poster Card -->
+      <section class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-leaf-soft text-on-leaf-soft border border-light-outline font-label text-label-sm">Today&#39;s post is ready</span>
+          <span class="text-label-sm text-light-on-surface-secondary">WhatsApp</span>
+        </div>
+        <div class="flex gap-4 items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJTiJA5WNV-cZwFQeH_dZLfjNn5lH1OO-mGqMvbVwCtF27KqM3pgmR79SazOVs3rciB4svmGSW4CMAMFBLSvshZrMbZpnK--E9hefwF8zZWoDEy3PhrJVv_GOkI-ammwrxZe-K9AyGp-6jlAHNCZ6RTLo-0j6PsRFG6PQZLISD4QxhbmYxAh78iLAt7gDRP6iR6nfacn7oB6HKR6gozxJHah4aEBWUOznzscgE9W8boZr8JDuRjk8cNZalCAc" alt="Iced Caramel Latte" class="w-20 h-20 rounded-md object-cover border-2 border-light-outline shrink-0" data-stitch-original-src="898d466963f074c2===../../images/iced_coffee_product.jpg">
+          <div>
+            <h2 class="font-display text-title-sm">Iced Caramel Latte — ₹180</h2>
+            <p class="text-body-md text-light-on-surface-secondary">Fresh cold-brew waiting for you today.</p>
+          </div>
+        </div>
+        <a href="../snap-result/SnapResult.html" class="w-full min-h-12 py-3 px-5 rounded-full bg-leaf text-on-leaf border-2 border-light-outline shadow-[0_4px_0_#1B1F4B] font-label text-label-lg flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5" stroke-width="2"></i>
+          <span>Review and share</span>
+        </a>
+      </section>
+
+      <!-- 3 Large Shortcut Tiles: Promote, Orders, Customers -->
+      <section class="grid grid-cols-3 gap-3">
+        <a href="../create-hub/CreateHub.html" class="bg-marigold text-on-marigold rounded-lg border-2 border-light-outline shadow-[0_4px_0_#1B1F4B] p-3.5 flex flex-col items-center text-center gap-1.5 min-h-24 justify-center">
+          <i data-lucide="megaphone" class="w-7 h-7" stroke-width="2"></i>
+          <span class="font-label text-label-sm">Promote</span>
+        </a>
+        <a href="../orders/Orders.html" class="bg-sky text-on-sky rounded-lg border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.12)] p-3.5 flex flex-col items-center text-center gap-1.5 min-h-24 justify-center">
+          <i data-lucide="shopping-bag" class="w-7 h-7" stroke-width="2"></i>
+          <span class="font-label text-label-sm">Orders</span>
+        </a>
+        <a href="../customer-segments/CustomerSegments.html" class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_4px_0_rgba(27,31,75,0.12)] p-3.5 flex flex-col items-center text-center gap-1.5 min-h-24 justify-center">
+          <i data-lucide="users" class="w-7 h-7" stroke-width="2"></i>
+          <span class="font-label text-label-sm">Customers</span>
+        </a>
+      </section>
+
+      <!-- 7-Dot Week Strip -->
+      <section class="bg-light-surface rounded-lg border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-title-sm">This week&#39;s posts</h2>
+          <a href="../campaign-planner/CampaignPlanner.html" class="font-label text-label-sm underline">See week</a>
+        </div>
+        <div class="grid grid-cols-7 gap-2 text-center">
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-leaf text-on-leaf border-2 border-light-outline flex items-center justify-center"><i data-lucide="check" class="w-4 h-4" stroke-width="2.5"></i></span><span class="text-label-sm">M</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-leaf text-on-leaf border-2 border-light-outline flex items-center justify-center"><i data-lucide="check" class="w-4 h-4" stroke-width="2.5"></i></span><span class="text-label-sm">T</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-marigold text-on-marigold border-2 border-light-outline flex items-center justify-center font-bold">•</span><span class="text-label-sm font-bold">W</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-sky border-2 border-light-outline flex items-center justify-center text-label-sm">1</span><span class="text-label-sm">T</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-sky border-2 border-light-outline flex items-center justify-center text-label-sm">1</span><span class="text-label-sm">F</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-sky border-2 border-light-outline flex items-center justify-center text-label-sm">1</span><span class="text-label-sm">S</span></div>
+          <div class="flex flex-col items-center gap-1"><span class="w-8 h-8 rounded-full bg-light-surface-subtle border-2 border-light-outline-soft flex items-center justify-center text-label-sm">–</span><span class="text-label-sm">S</span></div>
+        </div>
+      </section>
+
+      <!-- Quick Links to My Shop, Products, Offers, Report Card -->
+      <section class="flex flex-wrap gap-2">
+        <a href="../my-shop/MyShop.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5"><i data-lucide="store" class="w-5 h-5" stroke-width="2"></i><span>My Shop &amp; QR</span></a>
+        <a href="../products/Products.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5"><i data-lucide="package" class="w-5 h-5" stroke-width="2"></i><span>Products</span></a>
+        <a href="../offers/Offers.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5"><i data-lucide="tag" class="w-5 h-5" stroke-width="2"></i><span>Offers</span></a>
+        <a href="../insights/Insights.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline font-label text-label-sm inline-flex items-center gap-1.5"><i data-lucide="bar-chart-3" class="w-5 h-5" stroke-width="2"></i><span>Report card</span></a>
+      </section>
+    </main>
+  </div>
+
+  <!-- Consistent 5-Slot Bottom Tab Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-light-surface border-t-2 border-light-outline px-3 py-2 flex items-center justify-between z-40" aria-label="Bottom navigation">
+    <a href="HomeDashboard.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-background">
+      <i data-lucide="home" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Home</span>
+    </a>
+    <a href="../create-hub/CreateHub.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary">
+      <i data-lucide="megaphone" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Promote</span>
+    </a>
+    <a href="../magic-command/MagicCommand.html" class="-mt-8 flex flex-col items-center gap-1" aria-label="Magic Orb">
+      <span class="w-16 h-16 rounded-full bg-marigold text-on-marigold border-2 border-light-outline shadow-[0_5px_0_#1B1F4B,0_10px_20px_rgba(255,159,28,0.45)] flex items-center justify-center">
+        <i data-lucide="sparkles" class="w-7 h-7" stroke-width="2"></i>
+      </span>
+      <span class="text-label-sm">Ask AI</span>
+    </a>
+    <a href="../orders/Orders.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary">
+      <i data-lucide="shopping-bag" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Orders</span>
+    </a>
+    <a href="../customer-segments/CustomerSegments.html" class="flex flex-col items-center gap-1 min-w-12 py-1 text-light-on-surface-secondary">
+      <i data-lucide="users" class="w-7 h-7" stroke-width="2"></i><span class="text-label-sm">Customers</span>
+    </a>
+  </nav>
+  <script>lucide.createIcons();</script>
+
+
+</body></html>

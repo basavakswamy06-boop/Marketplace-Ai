@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Shop owner account profile and app preferences.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "onboardingDone": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["free", "starter", "growth"] },
+        "simpleMode": { "type": "boolean" },
+        "textScale": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "language", "onboardingDone", "plan", "simpleMode", "textScale", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Local shop profile owned by a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packId": { "type": "string", "enum": ["restaurant", "bakery", "snacks", "flowers", "pan_tea", "grocery", "home_kitchen", "other"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "city": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "tone": { "type": "string", "maxLength": 60 },
+        "language": { "type": "string", "maxLength": 32 },
+        "channels": { "type": "array", "items": { "type": "string" } },
+        "goal": { "type": "string", "maxLength": 120 },
+        "monthlyBudget": { "type": "number" },
+        "minMarginPercent": { "type": "number" },
+        "isOpen": { "type": "boolean" },
+        "specialToday": { "type": "string", "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "packId", "name", "type", "language", "isOpen", "slug", "createdAt", "updatedAt"]
+    },
+    "PublicShopSnapshot": {
+      "title": "PublicShopSnapshot",
+      "description": "Server-written sanitized public shop page snapshot; never contains PII, cost prices, margins, or analytics.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 60 },
+        "area": { "type": "string", "maxLength": 120 },
+        "isOpen": { "type": "boolean" },
+        "specialToday": { "type": "string", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "isOpen", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product or service offered by a business.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "isBestSeller": { "type": "boolean" },
+        "soldOut": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "price", "isBestSeller", "soldOut", "active", "createdAt", "updatedAt"]
+    },
+    "ContentItem": {
+      "title": "ContentItem",
+      "description": "AI-generated or owner-edited marketing post, poster, broadcast, or reply.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "platform": { "type": "string" },
+        "type": { "type": "string", "enum": ["caption", "poster", "status", "broadcast", "reply"] },
+        "status": { "type": "string", "enum": ["draft", "approved", "shared"] },
+        "source": { "type": "string", "enum": ["command", "snap", "autopilot"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "type", "status", "source", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Multi-day promotional campaign with scheduled channel calendar.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 120 },
+        "objective": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "active", "completed", "paused"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "objective", "status", "startDate", "endDate", "createdAt", "updatedAt"]
+    },
+    "Segment": {
+      "title": "Segment",
+      "description": "Customer audience segment (data-backed or AI hypothesis).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "basis": { "type": "string", "enum": ["data", "ai_hypothesis"] },
+        "bestChannel": { "type": "string" },
+        "relevant": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "basis", "bestChannel", "relevant", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Margin-checked promotional offer for a product or segment.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "type": { "type": "string", "enum": ["percent", "combo", "loyalty", "festival", "first_order", "referral"] },
+        "discountValue": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "active", "paused", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "type", "discountValue", "discountedPrice", "status", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Opted-in neighbourhood customer contact record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "totalOrders": { "type": "number" },
+        "totalSpend": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "totalOrders", "totalSpend", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order or enquiry via WhatsApp, call, or walk-in.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "total": { "type": "number" },
+        "channel": { "type": "string", "enum": ["whatsapp", "call", "walkin"] },
+        "status": { "type": "string", "enum": ["new", "confirmed", "done", "cancelled"] },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "total", "channel", "status", "date", "createdAt", "updatedAt"]
+    },
+    "Loyalty": {
+      "title": "Loyalty",
+      "description": "Per-customer loyalty stamp card progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "stamps": { "type": "number" },
+        "target": { "type": "number" },
+        "reward": { "type": "string" },
+        "redeemedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "customerId", "stamps", "target", "reward", "redeemedCount", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Recurring daily or weekly delivery subscription (e.g., tiffins, flowers).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "schedule": { "type": "string", "enum": ["daily", "weekly"] },
+        "cutoffTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "area": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "customerId", "schedule", "cutoffTime", "status", "area", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Recorded sale entry from manual input, ledger scan, or completed order.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "date": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "amount": { "type": "number" },
+        "source": { "type": "string", "enum": ["manual", "ledger_scan", "order"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "productName", "quantity", "amount", "source", "createdAt", "updatedAt"]
+    },
+    "CampaignResult": {
+      "title": "CampaignResult",
+      "description": "Measured enquiries, orders, revenue, and spend for a campaign.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "date": { "type": "string" },
+        "enquiries": { "type": "number" },
+        "orders": { "type": "number" },
+        "revenue": { "type": "number" },
+        "spend": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "campaignId", "date", "enquiries", "orders", "revenue", "spend", "createdAt", "updatedAt"]
+    },
+    "Insight": {
+      "title": "Insight",
+      "description": "Server-generated data-backed business insight.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "period": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "dataBacked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "period", "title", "summary", "dataBacked", "createdAt", "updatedAt"]
+    },
+    "LocalEvent": {
+      "title": "LocalEvent",
+      "description": "Server-discovered local festival or neighbourhood event relevant to a shop.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "date": { "type": "string" },
+        "city": { "type": "string" },
+        "relevanceScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "date", "city", "relevanceScore", "createdAt", "updatedAt"]
+    },
+    "UsageMeter": {
+      "title": "UsageMeter",
+      "description": "Server-managed monthly AI call and image generation quota counter per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "monthKey": { "type": "string" },
+        "textCalls": { "type": "number" },
+        "posterGenerations": { "type": "number" },
+        "visionExtractions": { "type": "number" },
+        "voiceCommands": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "monthKey", "textCalls", "posterGenerations", "visionExtractions", "voiceCommands", "createdAt", "updatedAt"]
+    },
+    "AgentRun": {
+      "title": "AgentRun",
+      "description": "Server-written audit log of an AI orchestrator command execution.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "businessId": { "type": "string" },
+        "command": { "type": "string", "maxLength": 500 },
+        "intent": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "needs_confirmation", "failed"] },
+        "durationMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessId", "command", "intent", "status", "durationMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/User" }, "description": "Owner profile; strictly owner-only." },
+    "/businesses/{businessId}": { "schema": { "$ref": "#/entities/Business" }, "description": "Local shop profile; strictly owner-only." },
+    "/publicShops/{slug}": { "schema": { "$ref": "#/entities/PublicShopSnapshot" }, "description": "Server-written sanitized public shop snapshot; read-only by slug." },
+    "/usage/{usageId}": { "schema": { "$ref": "#/entities/UsageMeter" }, "description": "Server-written monthly quota ledger; owner-only read." },
+    "/businesses/{businessId}/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Shop products and services." },
+    "/businesses/{businessId}/contentItems/{contentId}": { "schema": { "$ref": "#/entities/ContentItem" }, "description": "Marketing posts, posters, broadcasts, and replies." },
+    "/businesses/{businessId}/campaigns/{campaignId}": { "schema": { "$ref": "#/entities/Campaign" }, "description": "Scheduled multi-day promotional campaigns." },
+    "/businesses/{businessId}/segments/{segmentId}": { "schema": { "$ref": "#/entities/Segment" }, "description": "Customer audience segments." },
+    "/businesses/{businessId}/offers/{offerId}": { "schema": { "$ref": "#/entities/Offer" }, "description": "Margin-checked promotional offers." },
+    "/businesses/{businessId}/customers/{customerId}": { "schema": { "$ref": "#/entities/Customer" }, "description": "Opted-in neighbourhood customers." },
+    "/businesses/{businessId}/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "WhatsApp, call, and walk-in orders." },
+    "/businesses/{businessId}/loyalty/{customerId}": { "schema": { "$ref": "#/entities/Loyalty" }, "description": "Customer loyalty stamp cards." },
+    "/businesses/{businessId}/subscriptions/{subscriptionId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "Recurring daily/weekly subscriptions." },
+    "/businesses/{businessId}/sales/{saleId}": { "schema": { "$ref": "#/entities/Sale" }, "description": "Recorded sales entries." },
+    "/businesses/{businessId}/campaignResults/{resultId}": { "schema": { "$ref": "#/entities/CampaignResult" }, "description": "Measured campaign performance entries." },
+    "/businesses/{businessId}/insights/{insightId}": { "schema": { "$ref": "#/entities/Insight" }, "description": "Server-written business insights." },
+    "/businesses/{businessId}/events/{eventId}": { "schema": { "$ref": "#/entities/LocalEvent" }, "description": "Server-written local events and festivals." },
+    "/businesses/{businessId}/agentRuns/{runId}": { "schema": { "$ref": "#/entities/AgentRun" }, "description": "Server-written AI run audit logs." }
+  }
+}

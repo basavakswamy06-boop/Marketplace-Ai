@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgSnap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3DC"/>
+      <stop offset="55%" stop-color="#FFE2B8"/>
+      <stop offset="100%" stop-color="#FFD08A"/>
+    </linearGradient>
+    <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#252B68"/>
+      <stop offset="100%" stop-color="#1B1F4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgSnap)"/>
+  <circle cx="140" cy="95" r="70" fill="#FF9F1C" opacity="0.22"/>
+  <circle cx="680" cy="360" r="95" fill="#1E7F5C" opacity="0.16"/>
+
+  <!-- Wooden cafe table surface -->
+  <path d="M0 320 Q400 295 800 325 L800 450 L0 450 Z" fill="#E6B88A"/>
+  <path d="M0 320 Q400 295 800 325" fill="none" stroke="#1B1F4B" stroke-width="4"/>
+
+  <!-- Iced Caramel Latte cup on table -->
+  <g transform="translate(155, 195)">
+    <path d="M18 38 L86 38 L76 142 L28 142 Z" fill="#FFF7E8" stroke="#1B1F4B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 62 L82 62 L76 138 L28 138 Z" fill="#C67C4E"/>
+    <path d="M24 62 Q52 74 80 62" fill="none" stroke="#FF9F1C" stroke-width="6"/>
+    <ellipse cx="52" cy="38" rx="36" ry="12" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="3.5"/>
+    <rect x="48" y="0" width="8" height="42" rx="4" fill="#1E7F5C" stroke="#1B1F4B" stroke-width="2.5" transform="rotate(10 52 20)"/>
+  </g>
+
+  <!-- Croissant on plate -->
+  <g transform="translate(80, 310)">
+    <ellipse cx="75" cy="42" rx="68" ry="20" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="3.5"/>
+    <path d="M35 38 Q75 6 115 38 Q75 50 35 38 Z" fill="#FF9F1C" stroke="#1B1F4B" stroke-width="3.5"/>
+  </g>
+
+  <!-- Smartphone framing the shot -->
+  <g transform="translate(300, 62)">
+    <rect x="0" y="0" width="200" height="330" rx="28" fill="url(#phoneGrad)" stroke="#1B1F4B" stroke-width="5"/>
+    <rect x="14" y="22" width="172" height="258" rx="18" fill="#FFF7E8"/>
+    <!-- Camera viewfinder corners -->
+    <path d="M34 56 L34 40 L50 40 M150 40 L166 40 L166 56 M34 224 L34 240 L50 240 M150 240 L166 240 L166 224" fill="none" stroke="#FF9F1C" stroke-width="4" stroke-linecap="round"/>
+    <!-- Subject inside viewfinder -->
+    <circle cx="100" cy="140" r="52" fill="#FFE8C8" stroke="#FF9F1C" stroke-width="3"/>
+    <text x="100" y="160" text-anchor="middle" font-size="62">🧋</text>
+    <!-- Shutter button -->
+    <circle cx="100" cy="303" r="15" fill="#FF9F1C" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+
+  <!-- Floating AI Output Cards -->
+  <g transform="translate(530, 74)">
+    <rect width="215" height="92" rx="20" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="4"/>
+    <circle cx="38" cy="46" r="20" fill="#FF9F1C" stroke="#1B1F4B" stroke-width="3"/>
+    <text x="38" y="53" text-anchor="middle" font-size="22">✨</text>
+    <rect x="72" y="24" width="118" height="14" rx="7" fill="#1B1F4B"/>
+    <rect x="72" y="48" width="90" height="10" rx="5" fill="#D7ECFF"/>
+    <rect x="72" y="66" width="64" height="10" rx="5" fill="#E3F6EC"/>
+  </g>
+
+  <g transform="translate(548, 192)">
+    <rect width="196" height="84" rx="20" fill="#1E7F5C" stroke="#1B1F4B" stroke-width="4"/>
+    <circle cx="38" cy="42" r="18" fill="#FFF7E8"/>
+    <text x="38" y="49" text-anchor="middle" font-size="20">💬</text>
+    <rect x="70" y="24" width="102" height="12" rx="6" fill="#FFFFFF"/>
+    <rect x="70" y="46" width="76" height="12" rx="6" fill="#B6E8CE"/>
+  </g>
+
+  <!-- Sparkle accents -->
+  <path d="M265 92 L273 72 L281 92 L301 100 L281 108 L273 128 L265 108 L245 100 Z" fill="#FF9F1C" stroke="#1B1F4B" stroke-width="2.5"/>
+</svg>

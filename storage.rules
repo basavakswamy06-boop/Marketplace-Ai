@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Deny all access by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidSegment(val) {
+      return val is string && val.size() >= 1 && val.size() <= 128 && val.matches('^[a-zA-Z0-9._\\-]+$');
+    }
+
+    function isAllowedUploadType() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && (
+          request.resource.contentType == 'image/jpeg'
+          || request.resource.contentType == 'image/png'
+          || request.resource.contentType == 'image/webp'
+          || request.resource.contentType == 'application/pdf'
+          || request.resource.contentType == 'text/csv'
+        );
+    }
+
+    // Owner-scoped private uploads (product photos, ledger scans, CSVs)
+    match /businesses/{businessId}/owners/{ownerId}/uploads/{fileName} {
+      allow read: if isSignedIn()
+        && request.auth.uid == ownerId
+        && isValidSegment(businessId)
+        && isValidSegment(fileName);
+
+      allow create, update: if isSignedIn()
+        && request.auth.uid == ownerId
+        && isValidSegment(businessId)
+        && isValidSegment(fileName)
+        && isAllowedUploadType();
+
+      allow delete: if isSignedIn()
+        && request.auth.uid == ownerId
+        && isValidSegment(businessId)
+        && isValidSegment(fileName);
+    }
+
+    // Server-generated posters and public shop logos (never writable by clients directly)
+    match /publicShops/{slug}/{fileName} {
+      allow read: if isValidSegment(slug) && isValidSegment(fileName);
+      allow write: if false;
+    }
+  }
+}

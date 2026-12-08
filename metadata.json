@@ -1,0 +1,6 @@
+{
+  "name": "MarketMate AI",
+  "description": "AI marketing companion for local shop owners — snap products, create WhatsApp posters, plan weekly posts, track safe-margin offers, and run your QR shop page.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Snap Camera (Bazaar Bright)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="9e5299df1140fe80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#FF9F1C',
+        'on-marigold': '#1B1F4B',
+        'chilli': '#E63946',
+        'on-chilli': '#111111',
+        'chilli-soft': '#FFE3E6',
+        'on-chilli-soft': '#9B1C26',
+        'leaf': '#1F7A46',
+        'on-leaf': '#FFFFFF',
+        'leaf-soft': '#D8F5E5',
+        'on-leaf-soft': '#124E2B',
+        'peach': '#FFE3C2',
+        'on-peach': '#1B1F4B',
+        'sky': '#DDEBFF',
+        'on-sky': '#1B1F4B',
+        'light-primary': '#1B1F4B',
+        'light-on-primary': '#FFF8EC',
+        'light-primary-soft': '#FFE3C2',
+        'light-on-primary-soft': '#1B1F4B',
+        'light-background': '#FFF8EC',
+        'light-on-background': '#1B1F4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1B1F4B',
+        'light-surface-subtle': '#FFF1D6',
+        'light-on-surface-subtle': '#1B1F4B',
+        'light-on-surface-secondary': '#5B5F85',
+        'light-outline': '#1B1F4B',
+        'light-outline-soft': '#E6D9C3',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '18px',
+        'md': '18px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'screen-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'card-stagger': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-stagger': '60ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'card-stagger': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+  <main class="flex-1 max-w-md mx-auto w-full px-5 py-6 flex flex-col justify-between gap-5">
+    <!-- Top Controls -->
+    <header class="flex items-center justify-between">
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline inline-flex items-center gap-2 font-label text-label-sm">
+        <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="2"></i>
+        <span>Back</span>
+      </a>
+      <span class="px-4 py-2 rounded-full bg-peach text-on-peach border-2 border-light-outline font-label text-label-sm">
+        Place your product here
+      </span>
+      <a href="../pre-snap-checklist/PreSnapChecklist.html" class="min-h-12 px-4 rounded-full bg-light-surface border-2 border-light-outline inline-flex items-center gap-1.5 font-label text-label-sm">
+        <i data-lucide="help-circle" class="w-5 h-5" stroke-width="2"></i>
+        <span>Tips</span>
+      </a>
+    </header>
+
+    <!-- Friendly Rounded Viewfinder Frame -->
+    <section class="relative flex-1 min-h-96 rounded-xl border-4 border-light-outline overflow-hidden shadow-[0_6px_0_rgba(27,31,75,0.14)] bg-light-surface">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJTiJA5WNV-cZwFQeH_dZLfjNn5lH1OO-mGqMvbVwCtF27KqM3pgmR79SazOVs3rciB4svmGSW4CMAMFBLSvshZrMbZpnK--E9hefwF8zZWoDEy3PhrJVv_GOkI-ammwrxZe-K9AyGp-6jlAHNCZ6RTLo-0j6PsRFG6PQZLISD4QxhbmYxAh78iLAt7gDRP6iR6nfacn7oB6HKR6gozxJHah4aEBWUOznzscgE9W8boZr8JDuRjk8cNZalCAc" alt="Camera preview of iced coffee" class="w-full h-full object-cover" data-stitch-original-src="898d466963f074c2===../../images/iced_coffee_product.jpg">
+      <!-- Friendly corner guides -->
+      <div class="absolute inset-6 border-2 border-dashed border-marigold rounded-lg pointer-events-none"></div>
+      <div class="absolute bottom-4 inset-x-4 flex justify-center">
+        <span class="px-4 py-2 rounded-full bg-light-surface/95 border-2 border-light-outline font-label text-label-sm">
+          Tap the big orange button to snap
+        </span>
+      </div>
+    </section>
+
+    <!-- Bottom Capture Controls with Labels -->
+    <footer class="flex items-center justify-between px-4 pb-2">
+      <a href="../ai-processing/AiProcessing.html" class="flex flex-col items-center gap-1 min-w-12">
+        <span class="w-12 h-12 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center">
+          <i data-lucide="image" class="w-6 h-6" stroke-width="2"></i>
+        </span>
+        <span class="font-label text-label-sm">Gallery</span>
+      </a>
+
+      <a href="../ai-processing/AiProcessing.html" aria-label="Take photo" class="flex flex-col items-center gap-1">
+        <span class="w-20 h-20 rounded-full bg-marigold border-4 border-light-outline shadow-[0_6px_0_#1B1F4B] flex items-center justify-center active:translate-y-1 transition-all">
+          <i data-lucide="camera" class="w-9 h-9 text-on-marigold" stroke-width="2"></i>
+        </span>
+        <span class="font-label text-label-sm">Snap photo</span>
+      </a>
+
+      <button type="button" class="flex flex-col items-center gap-1 min-w-12">
+        <span class="w-12 h-12 rounded-full bg-light-surface border-2 border-light-outline flex items-center justify-center">
+          <i data-lucide="zap" class="w-6 h-6" stroke-width="2"></i>
+        </span>
+        <span class="font-label text-label-sm">Light</span>
+      </button>
+    </footer>
+  </main>
+  <script>lucide.createIcons();</script>
+
+
+</body></html>
