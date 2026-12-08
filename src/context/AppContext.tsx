@@ -697,16 +697,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setHasCustomDraft(false);
 
       if (user) {
-        await saveFirestoreBusinessDoc(user.uid, nextShop, targetLang, quickStatus);
-        await Promise.all(
-          createdProducts.map((p) => saveFirestoreSubItem(user.uid, "products", p))
-        );
-        await updateFirestoreUserDoc(user.uid, {
-          displayName: nextShop.ownerName,
-          language: targetLang,
-          ...(nextShop.phone ? { phone: nextShop.phone } : {}),
-          onboardingDone: true,
-        });
+        try {
+          await saveFirestoreBusinessDoc(user.uid, nextShop, targetLang, quickStatus);
+        } catch (err) {
+          throw new Error(
+            `Business profile save failed: ${err instanceof Error ? err.message : String(err)}`
+          );
+        }
+        try {
+          await Promise.all(
+            createdProducts.map((p) => saveFirestoreSubItem(user.uid, "products", p))
+          );
+        } catch (err) {
+          throw new Error(
+            `Products save failed: ${err instanceof Error ? err.message : String(err)}`
+          );
+        }
+        try {
+          await updateFirestoreUserDoc(user.uid, {
+            displayName: nextShop.ownerName || user.displayName || "Shop Owner",
+            language: targetLang,
+            ...(nextShop.phone ? { phone: nextShop.phone } : {}),
+            onboardingDone: true,
+          });
+        } catch (err) {
+          throw new Error(
+            `User profile update failed: ${err instanceof Error ? err.message : String(err)}`
+          );
+        }
       }
 
       setNeedsOnboarding(false);

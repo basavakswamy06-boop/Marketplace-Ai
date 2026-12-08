@@ -167,8 +167,18 @@ export async function updateFirestoreUserDoc(
   patch: Partial<Pick<FirestoreUserRecord, "displayName" | "phone" | "language" | "onboardingDone" | "simpleMode" | "textScale" | "activeBusinessId">>
 ): Promise<void> {
   const userRef = doc(firebaseDb, "users", uid);
+  const cleanPatch = { ...patch };
+  if (cleanPatch.displayName !== undefined) {
+    cleanPatch.displayName = (cleanPatch.displayName.trim() || "Shop Owner").slice(0, 100);
+  }
+  if (cleanPatch.phone !== undefined) {
+    cleanPatch.phone = cleanPatch.phone.trim().slice(0, 24);
+  }
+  if (cleanPatch.language !== undefined) {
+    cleanPatch.language = (cleanPatch.language.trim() || "English").slice(0, 32) as LanguageCode;
+  }
   await updateDoc(userRef, {
-    ...patch,
+    ...cleanPatch,
     updatedAt: serverTimestamp(),
   });
 }
@@ -195,7 +205,10 @@ export async function saveFirestoreBusinessDoc(
     quickStatus,
     specialToday: shop.specialText.trim().slice(0, 200),
     loyaltyRule: shop.loyaltyRule.trim().slice(0, 200),
-    slug: shop.slug?.trim().length >= 3 ? shop.slug : makeShopSlug(shop.shopName, uid),
+    slug:
+      shop.slug && /^[a-z0-9-]{3,80}$/.test(shop.slug.trim().toLowerCase())
+        ? shop.slug.trim().toLowerCase()
+        : makeShopSlug(shop.shopName, uid),
     whatsappNumber: shop.phone.trim().slice(0, 24),
     upiId: (shop.upiId?.trim() || "").slice(0, 120),
     avatarUrl: shop.avatarUrl && shop.avatarUrl.length <= 500 ? shop.avatarUrl : "",
