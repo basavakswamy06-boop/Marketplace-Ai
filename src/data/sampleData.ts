@@ -2,6 +2,7 @@ import type {
   ActionTask,
   ActivePostDraft,
   CampaignPost,
+  CampaignResultSummary,
   CustomerContact,
   OfferTag,
   OrderItem,
@@ -169,6 +170,33 @@ export const INITIAL_WEEK_STRIP: WeekDot[] = [
   { day: "F", status: "planned", count: 1 },
   { day: "S", status: "planned", count: 1 },
   { day: "S", status: "empty" },
+];
+
+export const INITIAL_CAMPAIGN_RESULTS: CampaignResultSummary[] = [
+  {
+    id: "res-1",
+    campaignTitle: "Afternoon Cold Coffee Break",
+    channel: "WhatsApp",
+    targetAudience: "Repeat Regulars",
+    impressions: 180,
+    enquiries: 19,
+    orders: 9,
+    revenueInr: 1620,
+    spendInr: 0,
+    recordedAt: "2026-12-06",
+  },
+  {
+    id: "res-2",
+    campaignTitle: "Fresh Butter Croissant Box",
+    channel: "Instagram",
+    targetAudience: "Nearby Walk-In Neighbours",
+    impressions: 640,
+    enquiries: 14,
+    orders: 3,
+    revenueInr: 1320,
+    spendInr: 350,
+    recordedAt: "2026-12-07",
+  },
 ];
 
 export const INITIAL_CUSTOMERS: CustomerContact[] = [

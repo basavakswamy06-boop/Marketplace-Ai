@@ -61,7 +61,7 @@ export class FraudShield {
 
   constructor(options?: { windowMs?: number; threshold?: number }) {
     this.windowMs = options?.windowMs ?? 10 * 60 * 1000;
-    this.threshold = options?.threshold ?? 5;
+    this.threshold = options?.threshold ?? 7;
   }
 
   private getKey(req: Request): string {

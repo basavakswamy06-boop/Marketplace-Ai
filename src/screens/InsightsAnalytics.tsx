@@ -26,6 +26,10 @@ import {
   type AnalyticsRecommendation,
   type ProductQuadrant,
 } from "../utils/analyticsEngine";
+import {
+  suggestCampaignImprovements,
+  summarizeCampaignResults,
+} from "../utils/marketingAdvisor";
 
 type ProductSortKey = "enquiries" | "margin" | "profit" | "potential";
 
@@ -52,6 +56,7 @@ export const InsightsAnalytics: React.FC = () => {
     customers,
     offers,
     campaignPosts,
+    campaignResults,
     feedPosts,
     weekStrip,
     tasks,
@@ -82,6 +87,16 @@ export const InsightsAnalytics: React.FC = () => {
         weekStrip,
       }),
     [shop, products, orders, customers, offers, campaignPosts, feedPosts, weekStrip]
+  );
+
+  const campaignOverview = useMemo(
+    () => summarizeCampaignResults(campaignResults),
+    [campaignResults]
+  );
+
+  const campaignImprovements = useMemo(
+    () => suggestCampaignImprovements(campaignResults),
+    [campaignResults]
   );
 
   const sortedProducts = useMemo(() => {
@@ -621,6 +636,53 @@ export const InsightsAnalytics: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {/* Campaign Performance & Improvement Loop */}
+      <section className="bg-light-surface rounded-[28px] border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-xl font-bold">
+              Campaign Results &amp; Improvement Suggestions
+            </h2>
+            <p className="text-xs font-medium text-light-on-surface-secondary">
+              Performance across {campaignResults.length} tracked campaigns ({campaignOverview.ctrPct}% CTR · {campaignOverview.conversionRatePct}% conversion)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("campaign-planner")}
+            className="text-xs font-bold px-3 py-1.5 rounded-full bg-marigold text-on-marigold border-2 border-light-outline inline-flex items-center gap-1 cursor-pointer"
+          >
+            <span>Open Campaign Planner</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {campaignImprovements.map((imp) => (
+            <div
+              key={imp.id}
+              className="rounded-2xl border-2 border-light-outline bg-light-surface-subtle/60 p-4 flex flex-col justify-between gap-2"
+            >
+              <div className="space-y-1">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-peach/50 border border-light-outline text-[11px] font-bold">
+                  {imp.priority}
+                </span>
+                <h3 className="font-display text-base font-bold">{imp.title}</h3>
+                <p className="text-xs text-light-on-surface-secondary">{imp.rationale}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate(imp.targetRoute)}
+                className="self-start min-h-9 px-3 rounded-full bg-light-surface border-2 border-light-outline text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>{imp.actionLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Data-Backed Suggestions + Action Checklist */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

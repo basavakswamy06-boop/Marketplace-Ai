@@ -3,6 +3,7 @@ import { getPlanDefinition, type PlanDefinition } from "../data/plansData";
 import {
   BUSINESS_PRESETS,
   INITIAL_CAMPAIGN_POSTS,
+  INITIAL_CAMPAIGN_RESULTS,
   INITIAL_CUSTOMERS,
   INITIAL_DRAFT,
   INITIAL_OFFERS,
@@ -29,6 +30,7 @@ import type {
   ActivePostDraft,
   BillingCycle,
   CampaignPost,
+  CampaignResultSummary,
   CustomerContact,
   FeedPostItem,
   LanguageCode,
@@ -101,6 +103,10 @@ interface AppContextValue {
   campaignPosts: CampaignPost[];
   addCampaignPost: (post: Omit<CampaignPost, "id">) => void;
   setCampaignPosts: React.Dispatch<React.SetStateAction<CampaignPost[]>>;
+  campaignResults: CampaignResultSummary[];
+  addCampaignResult: (result: Omit<CampaignResultSummary, "id">) => void;
+  preferredCampaignAudience: string | null;
+  setPreferredCampaignAudience: (audience: string | null) => void;
   campaignActivated: boolean;
   activateCampaign: () => void;
   weekStrip: WeekDot[];
@@ -274,6 +280,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [products, setProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
   const [activeDraft, setActiveDraft] = useState<ActivePostDraft>(INITIAL_DRAFT);
   const [campaignPosts, setCampaignPosts] = useState<CampaignPost[]>(INITIAL_CAMPAIGN_POSTS);
+  const [campaignResults, setCampaignResults] = useState<CampaignResultSummary[]>(
+    INITIAL_CAMPAIGN_RESULTS
+  );
+  const [preferredCampaignAudience, setPreferredCampaignAudience] = useState<string | null>(null);
   const [campaignActivated, setCampaignActivated] = useState(false);
   const [weekStrip, setWeekStrip] = useState<WeekDot[]>(INITIAL_WEEK_STRIP);
   const [customers, setCustomers] = useState<CustomerContact[]>(INITIAL_CUSTOMERS);
@@ -810,6 +820,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  const addCampaignResult = useCallback(
+    (result: Omit<CampaignResultSummary, "id">) => {
+      const entry: CampaignResultSummary = { ...result, id: `res-${Date.now()}` };
+      setCampaignResults((prev) => [entry, ...prev]);
+    },
+    []
+  );
+
   const activateCampaign = useCallback(() => {
     setCampaignActivated(true);
     setWeekStrip((prev) =>
@@ -1051,6 +1069,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setProducts(INITIAL_PRODUCTS);
     setActiveDraft(INITIAL_DRAFT);
     setCampaignPosts(INITIAL_CAMPAIGN_POSTS);
+    setCampaignResults(INITIAL_CAMPAIGN_RESULTS);
+    setPreferredCampaignAudience(null);
     setCampaignActivated(false);
     setWeekStrip(INITIAL_WEEK_STRIP);
     setCustomers(INITIAL_CUSTOMERS);
@@ -1089,6 +1109,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         campaignPosts,
         addCampaignPost,
         setCampaignPosts,
+        campaignResults,
+        addCampaignResult,
+        preferredCampaignAudience,
+        setPreferredCampaignAudience,
         campaignActivated,
         activateCampaign,
         weekStrip,

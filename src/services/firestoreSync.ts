@@ -200,6 +200,7 @@ export async function saveFirestoreBusinessDoc(
     area: shop.location.trim().slice(0, 120),
     description: shop.whatYouSell.trim().slice(0, 500),
     timings: shop.timings.trim().slice(0, 120),
+    ...(shop.businessGoal?.trim() ? { goal: shop.businessGoal.trim().slice(0, 120) } : {}),
     language,
     isOpen: quickStatus !== "sold-out",
     quickStatus,

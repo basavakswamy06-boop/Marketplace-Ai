@@ -1,87 +1,92 @@
-# MarketMate AI
+# MarketMate AI — Smart Marketing Assistant for Small Businesses
 
-**Smart AI Marketing, Visual Studio, Digital Menu & QR/UPI Storefront for Local Shops, Restaurants, and Cafés.**
+**An affordable, AI-powered digital marketing platform that helps small businesses, local shops, cafés, restaurants, and home-based sellers create a business profile, generate multilingual promotional content, plan product- and audience-targeted campaigns, segment customers, recommend profit-safe offers, and optimize performance from campaign analytics—without hiring a marketing agency.**
 
 - **Live App (Firebase Hosting):** https://gen-lang-client-0057040830.web.app
 - **GitHub Repository:** https://github.com/basavakswamy06-boop/Marketplace-Ai
 
 ---
 
-## Overview
+## 1. Problem Statement Alignment & Traceability Matrix
 
-MarketMate AI helps local shop owners, restaurants, cafés, bakeries, and neighborhood businesses create studio-grade product visuals, write multilingual marketing campaigns, protect their profit margins, and accept direct QR/UPI orders—without needing a designer or marketing agency.
+MarketMate AI directly implements all **7 Core Requirements** and **6 Expected Prototype Features** of the *MarketMate AI – Smart Marketing Assistant for Small Businesses* brief:
 
----
-
-## Key Features
-
-### 1. AI Marketing & Snap-to-Post
-- **Snap & Promote (`SnapCamera` → `AiProcessing` → `SnapResult`):** Photograph a dish or product (or pick from your catalog) and generate 3 caption styles (*Friendly & Warm*, *Weekend Buzz*, *Quick & Crisp*), a price poster preview, and a 15-second Instagram Reel script.
-- **Voice / Magic Command (`MagicCommandSheet`):** Speak or type a promotion request in English, Hindi, Kannada, Tamil, Telugu, Marathi, or Bengali to generate a single post or a full weekly campaign plan.
-- **Home Feature Slideshow (`FeatureSlideshow`):** Interactive 5-slide showcase on the Home dashboard highlighting each core workflow with direct deep links.
-
-### 2. Creative Product Image Studio & Brand Kit
-- **Product Image Creator (`ProductImageCreatorModal` & `productImageGenerator.ts`):**
-  - **Studio Art:** Instant, zero-cost product artwork tailored to the product name, category, icon, badge (`FRESH PICK`, `BESTSELLER`, `SPECIAL`, `HANDMADE`, `NEW`), and optional `₹` price tag across 5 themes (*Studio Glow*, *Festive Bazaar*, *Fresh Organic*, *Royal Boutique*, *Pop Art Sky*).
-  - **AI Create:** Generates product images via Firebase AI Logic / Gemini (`POSTER_IMAGE`) with free-tier Gemini SVG illustration fallback.
-  - **Upload:** Upload and auto-resize photos from your device.
-- **Brand Studio (`BrandStudioScreen`):** Design custom SVG/PNG business logos, copy AI-written Instagram bios, and export 1:1 Instagram Post, 4:5 Poster, and 9:16 Reel Cover PNGs.
-
-### 3. Restaurant & Café Growth Hub (`RestaurantPromoStudio`)
-- **Meal-Time Campaigns (Dayparts):** Targeted promo copy for *Morning Brew & Breakfast* (`7:30–10:30 AM`), *Office Lunch Rush* (`11:30 AM–2:30 PM`), *Evening Chai & Snacks* (`4:00–6:30 PM`), and *Dinner & Family Takeaway* (`7:00–10:00 PM`).
-- **Margin-Safe Combo Builder:** Bundle 2–3 menu items, preview combined cost and live margin percentage with **Margin Guard**, add the combo directly to the menu with generated artwork, or launch a combo promo.
-- **Printable Table QR Tents:** Generate and download printable `1080×1350` PNG Table Tent / Counter QR posters with optional guest Wi-Fi details. Scanning a table QR opens `/#/shop/<slug>?table=<Table>` and tags orders with the table number.
-- **Google Review Booster:** Save your Google Maps review link and send post-meal WhatsApp review requests in one tap.
-
-### 4. Connected Channels (Auto Copy & Paste)
-- **WhatsApp, Instagram, Facebook & Zomato (`ConnectedChannelsCard`, `ChannelPublishBar`):**
-  - Link your WhatsApp Business number, Instagram `@handle`, Facebook Page URL, and Zomato listing URL in **Settings** or **WhatsApp Autopilot**.
-  - One tap formats the Post, Reel script, or dish update for that platform, automatically copies it to your clipboard, and opens the target app ready to paste.
-
-### 5. Digital Storefront, Orders, Margins & Analytics
-- **Public Shop & UPI QR (`MyShopQr`, `PublicShopPage`):** Shareable storefront (`/#/shop/<slug>`), printable storefront QR, and dynamic UPI payment QR generation (`upi://pay?...`).
-- **Safe-Profit Margin Guard (`OffersMargin`):** Validates discounts against product cost prices and uses AI to suggest profitable alternatives.
-- **WhatsApp Autopilot (`AutomationStudioScreen`):** Build scheduled n8n AI agents for opted-in customer segments and export ready-to-import n8n workflow JSON.
-- **Insights & Analytics (`InsightsAnalytics`):** Shop health score, revenue/conversion tracking, and AI retail coach recommendations.
+| Core Requirement | Expected Prototype Feature | Implementation in MarketMate AI |
+| :--- | :--- | :--- |
+| **1. Create a business profile** | Business registration / profile page + Product/service input | Voice & form onboarding ([`Onboarding.tsx`](src/screens/Onboarding.tsx)), category presets ([`BusinessTypePicker.tsx`](src/screens/BusinessTypePicker.tsx)), profile & target audience editor ([`SettingsScreen.tsx`](src/screens/SettingsScreen.tsx)), product catalog ([`ProductsScreen.tsx`](src/screens/ProductsScreen.tsx)), `POST/PATCH /api/v1/businesses` |
+| **2. Generate social media captions & promotional content** | AI-based content generation | Snap-to-Post ([`SnapCamera.tsx`](src/screens/SnapCamera.tsx) → [`SnapResult.tsx`](src/screens/SnapResult.tsx)), Voice Magic Orb ([`MagicCommandSheet.tsx`](src/screens/MagicCommandSheet.tsx)), Templates ([`TemplatesScreen.tsx`](src/screens/TemplatesScreen.tsx)), Brand Kit & Posters ([`BrandStudioScreen.tsx`](src/screens/BrandStudioScreen.tsx)), `POST /api/v1/businesses/:bid/ai/content` |
+| **3. Suggest marketing campaigns based on product & target audience** | Campaign planner | Interactive AI Campaign Strategist in [`CampaignPlanner.tsx`](src/screens/CampaignPlanner.tsx) + [`marketingAdvisor.ts`](src/utils/marketingAdvisor.ts) (`buildTailoredCampaignPlan`) + `POST /api/v1/businesses/:bid/ai/campaign-plan` |
+| **4. Identify potential customer groups** | Customer segmentation dashboard | Full Segmentation Dashboard in [`CustomerSegments.tsx`](src/screens/CustomerSegments.tsx) (`deriveCustomerGroupInsights` + Gemini AI group discovery) + backend [`segmentation.ts`](src/lib/segmentation.ts) & `POST /api/v1/businesses/:bid/segments/refresh` |
+| **5. Recommend promotional offers & discounts** | Margin-safe offer recommender | AI + deterministic Margin-Guarded Offer Recommender in [`OffersMargin.tsx`](src/screens/OffersMargin.tsx) (`recommendSafePromotionalOffers`) + [`pricing.ts`](src/lib/pricing.ts) & `POST /api/v1/businesses/:bid/offers/preview` |
+| **6. Display basic marketing performance analytics** | Basic analytics dashboard | Live KPIs, Shop Health Score, Conversion Funnel, Weekly Momentum, Channel Mix & Product Matrix in [`InsightsAnalytics.tsx`](src/screens/InsightsAnalytics.tsx) + [`analyticsEngine.ts`](src/utils/analyticsEngine.ts) + `GET /api/v1/businesses/:bid/insights` |
+| **7. Suggest improvements based on campaign results** | Campaign results tracking & AI optimization | Campaign Results Logger + CTR/Conversion/ROAS analysis + AI Coach Improvement Suggestions in [`CampaignPlanner.tsx`](src/screens/CampaignPlanner.tsx) & [`InsightsAnalytics.tsx`](src/screens/InsightsAnalytics.tsx) + [`analytics.ts`](src/lib/analytics.ts) |
 
 ---
 
-## Tech Stack
+## 2. Business Requirements Summary
 
-- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons
-- **Backend:** Express (`server.ts`, `src/routes/`), Zod validation, Pino logger, Helmet, Express Rate Limit
-- **AI & Cloud:** `@google/genai`, Firebase Auth, Cloud Firestore, Firebase AI Logic (`firebase/ai`), Firebase Hosting
-- **Testing:** Vitest, Supertest
+Full details are also available in [`docs/business-plan.md`](docs/business-plan.md) and inside the in-app **Plans & Business Strategy** view ([`BillingScreen.tsx`](src/screens/BillingScreen.tsx)):
+
+### Target Customers
+- **Local Cafés, Bakeries & Restaurants:** Daily meal-time campaigns, margin-safe combos, printable Table QR tents, and Google review boosters.
+- **Kirana, Grocery & Neighbourhood Retail Shops:** Festival offers, weekly WhatsApp catalog broadcasts, and repeat neighbourhood buyer loyalty.
+- **Home Kitchens, Florists & Boutiques:** Low-cost product visuals, pre-order reminders, and direct zero-commission UPI QR storefronts.
+
+### How the Platform Generates Revenue
+- **Freemium SaaS Subscriptions:**
+  - **Free (₹0/mo):** 5 products, 60 AI generations/mo, 15 poster exports/mo, QR storefront.
+  - **Starter (₹299/mo or ₹2,990/yr):** 50 products, 300 AI generations/mo, 80 watermark-free HD exports/mo, Brand Kit & Campaign Planner.
+  - **Growth (₹799/mo or ₹7,990/yr):** Unlimited products, 1,500 AI generations/mo, AI raster images, n8n WhatsApp Autopilot, white-label storefront.
+- **Add-On Boost Packs:** Festival Campaign Pack (₹99), Local Discovery Spotlight (₹199/week), Custom Domain & WhatsApp Setup (₹499).
+- **B2B Partnerships:** White-label merchant onboarding with POS providers and local merchant associations.
+
+### How Small Businesses Benefit
+- **Replaces ₹15,000–₹35,000/mo agencies** with instant, multilingual AI campaigns across 7 Indian languages.
+- **Protects unit profitability** via automatic **Margin Guard** checks before publishing discounts.
+- **Eliminates 18%–30% aggregator commissions** via direct shareable storefronts (`/#/shop/<slug>`) and dynamic UPI payment QR codes.
+
+### Competitor Comparison
+
+| Capability | MarketMate AI | Marketing Agency | Generic Design Tools | Delivery Aggregators |
+| :--- | :--- | :--- | :--- | :--- |
+| **Monthly Cost** | **₹0 – ₹799/mo** | ₹15,000 – ₹35,000/mo | ₹500 – ₹1,800/mo | 18% – 30% commission |
+| **AI Copy + Visuals (7 Languages)** | **Built-in (1-tap / voice)** | Manual (days) | Templates only | None |
+| **Product & Audience Campaign Planner** | **Automated** | Manual retainer | None | None |
+| **Margin-Safe Offer Guard** | **Automatic SKU check** | Manual | None | Pushes deep discounts |
+| **Direct Customer List & UPI QR** | **100% owner-owned** | Extra fee | None | Platform-locked |
+
+### Expansion Plan
+- **Pack-Driven Multi-Vertical Scaling:** Modular [`BusinessPack`](src/packs/definitions.ts) registry + AI custom pack generator ([`otherPackGenerator.ts`](src/packs/otherPackGenerator.ts)) enables rapid expansion to salons, pharmacies, coaching centers, and electronics stores.
+- **Regional Language & Channel Growth:** Expand from 7 to 15+ Indian languages, WhatsApp Business Cloud API, ONDC catalog sync, and multi-branch franchise analytics.
 
 ---
 
-## Project Structure
+## 3. Technology Stack
 
-```text
-├── public/images/showcase/   # Home slideshow feature illustrations
-├── src/
-│   ├── ai/                   # Server-side Gemini client, prompts, schemas, orchestrator
-│   ├── components/           # AppShell, FeatureSlideshow, ProductImageCreatorModal, ChannelPublishBar, etc.
-│   ├── config/               # Env schema, Firebase client/admin, model constants
-│   ├── context/              # AppContext & AuthContext
-│   ├── data/                 # Sample presets, templates, plans, n8n workflow template
-│   ├── lib/                  # Analytics, pricing, segmentation, trustGuard
-│   ├── middleware/           # Auth, anti-bot, rate limiting, security, validation
-│   ├── packs/                # Business pack definitions & registry
-│   ├── repositories/         # Firestore repositories & public shop projection
-│   ├── routes/               # Express v1 API & legacy Gemini routes
-│   ├── screens/              # All application screens (Home, Products, BrandStudio, RestaurantPromoStudio, etc.)
-│   ├── services/             # AI workflow, business, operations, quota, Firebase AI client
-│   ├── types/                # Domain, API, frontend types & Zod schemas
-│   └── utils/                # Product image generator, connected channels, QR/UPI, analytics engine
-├── tests/                    # Phase 1–5 unit & API integration tests
-├── firebase.json             # Firebase Hosting & Firestore configuration
-└── server.ts                 # Express + Vite dev/prod server entry point
-```
+| Layer | Technologies Used |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons |
+| **Backend** | Node.js, Express (`server.ts`, `src/server/createApp.ts`), Zod, Pino, Helmet, Express Rate Limit |
+| **Database & Auth** | Firebase Authentication, Cloud Firestore (owner-isolated Security Rules in `firestore.rules`), Firebase Hosting |
+| **AI** | Gemini API (`@google/genai` server-side + Firebase AI Logic `firebase/ai` client-side) |
+| **Analytics** | Custom Analytics & Profitability Engine (`src/utils/analyticsEngine.ts`, `src/lib/analytics.ts`, `src/utils/marketingAdvisor.ts`) with CSV export |
+| **Testing** | Vitest, Supertest, ESLint Security Rules check |
 
 ---
 
-## Getting Started Locally
+## 4. Key Features
+
+- **Business Onboarding & Catalog:** Multilingual voice/text onboarding (`Onboarding.tsx`), 8 business packs + AI custom pack, product image studio (`ProductImageCreatorModal.tsx`).
+- **AI Content & Brand Studio:** Snap-to-Post (`SnapCamera` → `SnapResult`), Voice Magic Orb (`MagicCommandSheet`), 1:1 / 4:5 / 9:16 posters & custom SVG/PNG logos (`BrandStudioScreen`), Restaurant & Café Daypart Hub (`RestaurantPromoStudio`).
+- **Product & Audience Campaign Planner:** Select product + customer segment + goal to generate multi-day omnichannel campaigns, log results (views, enquiries, orders, revenue, spend), and get AI improvement recommendations (`CampaignPlanner.tsx`).
+- **Customer Segmentation Dashboard:** Identifies data-backed & AI potential groups (`VIP Regulars`, `Repeat Regulars`, `Nearby Walk-Ins`, `WhatsApp Broadcast Ready`), consent tracking, and 1-click campaign launch (`CustomerSegments.tsx`).
+- **Safe-Profit Offer Recommender & Margin Guard:** Recommends profitable combos/discounts and blocks loss-making promos (`OffersMargin.tsx`).
+- **Analytics & AI Growth Coach:** Shop Health Score, Conversion Funnel, Weekly Momentum, Product Margin Matrix, Campaign Results Improvement Loop, Voice Brief, and CSV Export (`InsightsAnalytics.tsx`).
+- **Public Storefront, Orders & UPI QR:** Shareable shop page (`/#/shop/<slug>`), table QR tents, dynamic `upi://pay` QR codes, and WhatsApp/n8n autopilot (`PublicShopPage.tsx`, `MyShopQr.tsx`, `AutomationStudioScreen.tsx`).
+
+---
+
+## 5. Getting Started Locally
 
 ### Prerequisites
 - Node.js 20+
@@ -93,7 +98,7 @@ npm install
 ```
 
 ### 2. Configure Environment
-Copy `.env.example` to `.env` and fill in your keys (such as `GEMINI_API_KEY` and `FIREBASE_PROJECT_ID` if running the Express backend):
+Copy `.env.example` to `.env` and set your keys (`GEMINI_API_KEY`, `FIREBASE_PROJECT_ID`, etc.):
 ```bash
 cp .env.example .env
 ```
@@ -102,15 +107,16 @@ cp .env.example .env
 ```bash
 npm run dev
 ```
-The app and API server run at `http://localhost:3000`.
+The frontend and Express API server run at `http://localhost:3000`.
 
-### 4. Build & Test
+### 4. Test & Build
 ```bash
-npm run build
 npm test
+npm run build
+npx eslint firestore.rules
 ```
 
-### 5. Deploy Frontend to Firebase Hosting
+### 5. Deploy to Firebase Hosting
 ```bash
 npm run build
 npx -y firebase-tools@latest deploy --only hosting --project gen-lang-client-0057040830

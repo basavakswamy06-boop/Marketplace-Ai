@@ -1,16 +1,35 @@
-import React, { useState } from "react";
-import { AlertTriangle, Loader2, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { AlertTriangle, Loader2, Plus, Send, ShieldCheck, Sparkles, Tag, X } from "lucide-react";
 import { AppShell } from "../components/AppShell";
 import { useApp } from "../context/AppContext";
 import {
   fixOfferWithFirebaseAI,
   runFirebaseAiWithServerFallback,
 } from "../services/firebaseAiClient";
-import type { OfferTag } from "../types";
+import type { OfferRecommendation, OfferTag } from "../types";
+import { recommendSafePromotionalOffers } from "../utils/marketingAdvisor";
 
 export const OffersMargin: React.FC = () => {
-  const { offers, updateOffer, addOffer, shop, language, openWhatsAppSheet, showToast } =
+  const { offers, products, updateOffer, addOffer, shop, language, openWhatsAppSheet, showToast } =
     useApp();
+
+  const recommendedOffers = useMemo(
+    () => recommendSafePromotionalOffers({ shop, products }),
+    [shop, products]
+  );
+
+  const handleAdoptRecommendation = (rec: OfferRecommendation) => {
+    addOffer({
+      title: rec.title,
+      subtitle: `For ${rec.targetSegment} · Safe profit ₹${rec.profitPerUnit}/unit`,
+      originalPrice: rec.originalPrice,
+      offerPrice: rec.offerPrice,
+      costPrice: rec.costPrice,
+      isSafe: true,
+      shareCaption: rec.shareCaption,
+    });
+    showToast(`Added "${rec.title}" to your active offers!`);
+  };
 
   const [fixingId, setFixingId] = useState<string | null>(null);
   const [showNewModal, setShowNewModal] = useState(false);
@@ -99,6 +118,79 @@ export const OffersMargin: React.FC = () => {
           <span>Check new offer</span>
         </button>
       </header>
+
+      {/* Recommended Promotional Offers & Discounts */}
+      {recommendedOffers.length > 0 && (
+        <section
+          aria-label="Recommended promotional offers"
+          className="bg-sky/30 rounded-[28px] border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.1)] p-5 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl font-bold inline-flex items-center gap-2">
+                <Tag className="w-5 h-5 text-leaf" />
+                <span>Recommended Promotional Offers &amp; Discounts</span>
+              </h2>
+              <p className="text-xs sm:text-sm font-medium text-light-on-surface-secondary">
+                Tailored to your products, margins, and target customer groups — verified profit-safe.
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-full bg-leaf-soft text-on-leaf-soft border border-light-outline text-xs font-bold">
+              100% Margin Guarded
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {recommendedOffers.map((rec) => (
+              <article
+                key={rec.id}
+                className="bg-light-surface rounded-[22px] border-2 border-light-outline p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="px-2 py-0.5 rounded-full bg-marigold/35 border border-light-outline text-[11px] font-bold">
+                      {rec.discountLabel}
+                    </span>
+                    <span className="text-[11px] font-bold text-leaf tabular-nums">
+                      +₹{rec.profitPerUnit} profit
+                    </span>
+                  </div>
+                  <h3 className="font-display text-base font-bold leading-snug">{rec.title}</h3>
+                  <p className="text-xs font-semibold text-light-on-surface-secondary">
+                    Target: {rec.targetSegment} ·{" "}
+                    <span className="line-through">₹{rec.originalPrice}</span>{" "}
+                    <strong className="text-leaf">₹{rec.offerPrice}</strong>
+                  </p>
+                  <p className="text-xs text-light-on-surface-secondary">{rec.rationale}</p>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleAdoptRecommendation(rec)}
+                    className="flex-1 min-h-9 px-3 rounded-full bg-marigold text-on-marigold border-2 border-light-outline text-xs font-bold cursor-pointer"
+                  >
+                    + Add Offer
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openWhatsAppSheet({
+                        title: `Share ${rec.title}`,
+                        message: rec.shareCaption,
+                      })
+                    }
+                    aria-label={`Share ${rec.title}`}
+                    className="min-h-9 px-3 rounded-full bg-leaf text-on-leaf border-2 border-light-outline text-xs font-bold cursor-pointer"
+                  >
+                    Share
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Paper Shop-Tag Price Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">

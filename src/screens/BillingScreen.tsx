@@ -17,6 +17,12 @@ import {
   type PlanDefinition,
 } from "../data/plansData";
 import type { BillingCycle } from "../types";
+import {
+  COMPETITOR_COMPARISON,
+  EXPANSION_ROADMAP,
+  SMB_BENEFITS,
+  TARGET_CUSTOMER_SEGMENTS_B2B,
+} from "../utils/marketingAdvisor";
 
 export const BillingScreen: React.FC = () => {
   const {
@@ -305,6 +311,92 @@ export const BillingScreen: React.FC = () => {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Business Model, Competitor Comparison & Expansion Plan */}
+      <section
+        aria-label="Business model and competitor comparison"
+        className="bg-light-surface rounded-[28px] border-2 border-light-outline shadow-[0_6px_0_rgba(27,31,75,0.12)] p-5 space-y-5"
+      >
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wide text-leaf block">
+            Business Model &amp; Growth Strategy
+          </span>
+          <h2 className="font-display text-2xl font-bold">
+            Why Small Businesses Choose MarketMate AI
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="p-4 rounded-2xl bg-peach/30 border-2 border-light-outline space-y-2.5">
+            <h3 className="font-display text-base font-bold">Target Customers</h3>
+            <ul className="space-y-2 text-xs">
+              {TARGET_CUSTOMER_SEGMENTS_B2B.map((seg) => (
+                <li key={seg.title}>
+                  <strong>{seg.title}:</strong> {seg.need}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-sky/30 border-2 border-light-outline space-y-2.5">
+            <h3 className="font-display text-base font-bold">How Small Businesses Benefit</h3>
+            <ul className="space-y-1.5 text-xs">
+              {SMB_BENEFITS.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-leaf shrink-0 mt-0.5" />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Competitor Comparison Table */}
+        <div className="space-y-2">
+          <h3 className="font-display text-lg font-bold">Competitor Comparison</h3>
+          <div className="overflow-x-auto rounded-2xl border-2 border-light-outline">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead className="bg-light-background border-b-2 border-light-outline">
+                <tr>
+                  <th className="p-3 font-bold">Capability</th>
+                  <th className="p-3 font-bold text-leaf">MarketMate AI</th>
+                  <th className="p-3 font-bold">Marketing Agency</th>
+                  <th className="p-3 font-bold">Generic Design Tools</th>
+                  <th className="p-3 font-bold">Delivery Aggregators</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPETITOR_COMPARISON.map((row) => (
+                  <tr key={row.capability} className="border-t border-light-outline/30">
+                    <td className="p-3 font-semibold">{row.capability}</td>
+                    <td className="p-3 font-bold bg-leaf-soft/35">{row.marketMate}</td>
+                    <td className="p-3 text-light-on-surface-secondary">{row.marketingAgency}</td>
+                    <td className="p-3 text-light-on-surface-secondary">{row.genericDesignTools}</td>
+                    <td className="p-3 text-light-on-surface-secondary">{row.deliveryAggregators}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Platform Expansion Plan */}
+        <div className="p-4 rounded-2xl bg-light-background border-2 border-light-outline space-y-2">
+          <h3 className="font-display text-base font-bold">
+            How MarketMate AI Expands to More Businesses
+          </h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            {EXPANSION_ROADMAP.map((item) => (
+              <li
+                key={item}
+                className="p-3 rounded-xl bg-light-surface border border-light-outline font-medium"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

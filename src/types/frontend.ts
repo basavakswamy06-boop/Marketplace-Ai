@@ -49,6 +49,8 @@ export interface ShopProfile {
   specialText: string;
   upiId?: string;
   customUpiQrUrl?: string;
+  targetAudience?: string;
+  businessGoal?: string;
 }
 
 export interface ProductItem {
@@ -89,6 +91,49 @@ export interface CampaignPost {
   emoji?: string;
   bgClass: string;
   caption?: string;
+  targetAudience?: string;
+  productName?: string;
+  bestTime?: string;
+  goal?: string;
+}
+
+export interface CampaignResultSummary {
+  id: string;
+  campaignTitle: string;
+  channel: "WhatsApp" | "Instagram";
+  targetAudience: string;
+  impressions: number;
+  enquiries: number;
+  orders: number;
+  revenueInr: number;
+  spendInr: number;
+  recordedAt: string;
+}
+
+export interface CustomerSegmentInsight {
+  id: string;
+  name: string;
+  basis: "data" | "ai_hypothesis";
+  size: number;
+  bestChannel: "WhatsApp" | "Instagram";
+  bestTime: string;
+  description: string;
+  recommendedOffer: string;
+  messageAngle: string;
+  estimatedRevenueInr: number;
+}
+
+export interface OfferRecommendation {
+  id: string;
+  title: string;
+  targetSegment: string;
+  discountLabel: string;
+  originalPrice: number;
+  offerPrice: number;
+  costPrice: number;
+  profitPerUnit: number;
+  rationale: string;
+  shareCaption: string;
 }
 
 export interface CustomerContact {

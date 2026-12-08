@@ -717,3 +717,138 @@ export async function runFirebaseAiWithServerFallback<T>(
     throw new Error(fallbackMsg || formatFirebaseAiError(firebaseError));
   }
 }
+
+export interface FirebaseTailoredCampaignInput {
+  shopName: string;
+  businessType: string;
+  location: string;
+  language: string;
+  productName: string;
+  priceInr: number;
+  targetAudience: string;
+  goal: string;
+  channelFocus: "Omnichannel" | "WhatsApp" | "Instagram";
+  days: number;
+}
+
+export interface FirebaseTailoredCampaignPost {
+  dayLabel: string;
+  channel: "WhatsApp" | "Instagram";
+  bestTime: string;
+  title: string;
+  caption: string;
+}
+
+/**
+ * Generates a multi-day marketing campaign tailored to a specific product and target audience.
+ */
+export async function generateTailoredCampaignWithFirebaseAI(
+  input: FirebaseTailoredCampaignInput
+): Promise<{ posts: FirebaseTailoredCampaignPost[] }> {
+  const prompt = `You are MarketMate AI, a practical digital marketing strategist for small business "${input.shopName}" (${input.businessType}${
+    input.location ? ` in ${input.location}` : ""
+  }).
+Create a ${input.days}-day marketing campaign in ${input.language} using ₹ (INR).
+Product/Service: ${input.productName} (₹${input.priceInr})
+Target Customer Group: ${input.targetAudience}
+Campaign Goal: ${input.goal}
+Channel Focus: ${input.channelFocus}
+
+Return ONLY valid JSON (no markdown fences) with this exact shape:
+{
+  "posts": [
+    {
+      "dayLabel": "Day 1 • Launch Hook",
+      "channel": "WhatsApp" | "Instagram",
+      "bestTime": "10:30 AM",
+      "title": string,
+      "caption": string
+    }
+  ]
+}`;
+
+  const text = await generateText(prompt);
+  return parseJsonResponse<{ posts: FirebaseTailoredCampaignPost[] }>(text);
+}
+
+export interface FirebaseDiscoveredSegment {
+  name: string;
+  description: string;
+  bestChannel: "WhatsApp" | "Instagram";
+  bestTime: string;
+  recommendedOffer: string;
+  messageAngle: string;
+}
+
+/**
+ * Identifies high-potential local customer groups for a small business.
+ */
+export async function discoverCustomerSegmentsWithFirebaseAI(input: {
+  shopName: string;
+  businessType: string;
+  location: string;
+  whatYouSell: string;
+  language: string;
+}): Promise<{ segments: FirebaseDiscoveredSegment[] }> {
+  const prompt = `You are MarketMate AI helping "${input.shopName}" (${input.businessType}${
+    input.location ? ` in ${input.location}` : ""
+  }) selling "${input.whatYouSell}".
+Identify 3 distinct, realistic local customer groups they can market to in ${input.language}.
+Return ONLY valid JSON (no markdown fences):
+{
+  "segments": [
+    {
+      "name": string,
+      "description": string,
+      "bestChannel": "WhatsApp" | "Instagram",
+      "bestTime": string,
+      "recommendedOffer": string,
+      "messageAngle": string
+    }
+  ]
+}`;
+
+  const text = await generateText(prompt);
+  return parseJsonResponse<{ segments: FirebaseDiscoveredSegment[] }>(text);
+}
+
+/**
+ * Suggests concrete marketing improvements based on logged campaign results.
+ */
+export async function analyzeCampaignResultsWithFirebaseAI(input: {
+  shopName: string;
+  language: string;
+  results: Array<{
+    campaignTitle: string;
+    channel: string;
+    targetAudience: string;
+    impressions: number;
+    enquiries: number;
+    orders: number;
+    revenueInr: number;
+    spendInr: number;
+  }>;
+}): Promise<{
+  summary: string;
+  improvements: Array<{ title: string; rationale: string; nextAction: string }>;
+}> {
+  const prompt = `You are MarketMate AI reviewing campaign results for "${input.shopName}" in ${input.language} (₹ INR).
+Campaign results:
+${input.results
+  .map(
+    (r) =>
+      `- ${r.campaignTitle} (${r.channel}, audience: ${r.targetAudience}): ${r.impressions} views, ${r.enquiries} enquiries, ${r.orders} orders, ₹${r.revenueInr} revenue, ₹${r.spendInr} spend`
+  )
+  .join("\n")}
+
+Return ONLY valid JSON (no markdown fences):
+{
+  "summary": string,
+  "improvements": [
+    { "title": string, "rationale": string, "nextAction": string }
+  ]
+}`;
+
+  const text = await generateText(prompt);
+  return parseJsonResponse(text);
+}

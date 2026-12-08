@@ -1,7 +1,8 @@
 {
-  "name": "react-example",
+  "name": "marketmate-ai",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "MarketMate AI — Smart Marketing Assistant for Small Businesses",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

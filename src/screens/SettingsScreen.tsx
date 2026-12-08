@@ -27,6 +27,8 @@ export const SettingsScreen: React.FC = () => {
     specialText: shop.specialText,
     loyaltyRule: shop.loyaltyRule,
     upiId: shop.upiId || "",
+    targetAudience: shop.targetAudience || "Local families, office-goers & repeat regulars",
+    businessGoal: shop.businessGoal || "Grow weekly repeat orders & protect profit margins",
   });
 
   const handleSave = (e: React.FormEvent) => {
@@ -171,10 +173,11 @@ export const SettingsScreen: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-1">
+          <label htmlFor="settings-loyalty" className="block text-sm font-semibold mb-1">
             Loyalty Offer
           </label>
           <input
+            id="settings-loyalty"
             type="text"
             value={form.loyaltyRule}
             onChange={(e) =>
@@ -182,6 +185,39 @@ export const SettingsScreen: React.FC = () => {
             }
             className="w-full min-h-11 px-3.5 rounded-[12px] bg-light-background border-2 border-light-outline"
           />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="settings-audience" className="block text-sm font-semibold mb-1">
+              Target Audience
+            </label>
+            <input
+              id="settings-audience"
+              type="text"
+              value={form.targetAudience}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, targetAudience: e.target.value }))
+              }
+              placeholder="e.g. Neighbourhood families & students"
+              className="w-full min-h-11 px-3.5 rounded-[12px] bg-light-background border-2 border-light-outline"
+            />
+          </div>
+          <div>
+            <label htmlFor="settings-goal" className="block text-sm font-semibold mb-1">
+              Primary Marketing Goal
+            </label>
+            <input
+              id="settings-goal"
+              type="text"
+              value={form.businessGoal}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, businessGoal: e.target.value }))
+              }
+              placeholder="e.g. Increase repeat WhatsApp orders"
+              className="w-full min-h-11 px-3.5 rounded-[12px] bg-light-background border-2 border-light-outline"
+            />
+          </div>
         </div>
 
         <div>
